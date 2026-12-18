@@ -1,0 +1,32 @@
+{
+  "title": "Certify or Refine: A Predictive Law for When Cheap Representations Make Exact Computation Faster",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "Exact top-K selection, threshold retrieval, and order-invariant inner-product evaluation over large dense tables are routinely bottlenecked by memory read bandwidth on modern CPUs and GPUs. Filter-and-refine screening with low-precision proxies can break the full-precision bandwidth ceiling with zero approximation error, yet often fails to beat strong baselines in practice. We formulate a five-condition predictive operating law combining hardware/geometry performance ceilings with exactness contracts across LM-head decoding, sparse attention, million-scale vector search, and block-scaled FP4 accumulation, backed by five standalone pure-core Lean 4 proof modules and a self-contained reproduction archive.",
+  "creators": [
+    {
+      "name": "Crick, Keven",
+      "orcid": "0009-0005-1705-5205"
+    }
+  ],
+  "keywords": [
+    "exact screening",
+    "filter-and-refine",
+    "memory bandwidth",
+    "roofline analysis",
+    "top-k selection",
+    "sparse attention",
+    "vector search",
+    "quantization",
+    "Lean 4"
+  ],
+  "license": "cc-by-4.0",
+  "access_right": "open",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/Keven-Crick/exact-4bit-lm-head",
+      "relation": "isRelatedTo",
+      "scheme": "url"
+    }
+  ]
+}
