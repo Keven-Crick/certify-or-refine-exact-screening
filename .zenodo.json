@@ -21,12 +21,5 @@
     "Lean 4"
   ],
   "license": "cc-by-4.0",
-  "access_right": "open",
-  "related_identifiers": [
-    {
-      "identifier": "https://github.com/Keven-Crick/exact-4bit-lm-head",
-      "relation": "isRelatedTo",
-      "scheme": "url"
-    }
-  ]
+  "access_right": "open"
 }
