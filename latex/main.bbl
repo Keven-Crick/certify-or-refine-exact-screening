@@ -1,0 +1,302 @@
+\begin{thebibliography}{10}
+
+\bibitem{baldi2008xor}
+Pierre Baldi, Daniel~S. Hirschberg, and Ramzi~J. Nasr.
+\newblock Speeding up chemical database searches using a proximity filter based
+  on the logical exclusive {OR}.
+\newblock {\em Journal of Chemical Information and Modeling}, 48(7):1367--1378,
+  2008.
+
+\bibitem{bonner2026exactlmhead}
+Brett Bonner.
+\newblock Number go up, bits stay put: {Bit-Exact} acceleration of
+  large-vocabulary language model heads.
+\newblock
+  \url{https://github.com/bbopen/exact-lm-head/tree/d1a805abc49bd8863f36f85bacee389217047fb1},
+  December 2026.
+\newblock Commit \texttt{d1a805ab}.
+
+\bibitem{cheng2026gvr}
+Long Cheng, Ritchie Zhao, Timmy Liu, Mindy Li, Xianjie Qiao, Kefeng Duan,
+  Yu-Jung Chen, Xiaoming Chen, Bita Darvish~Rouhani, and June Yang.
+\newblock Guess-verify-refine: Data-aware {Top-K} for sparse-attention decoding
+  on {Blackwell} via temporal correlation.
+\newblock {\em arXiv preprint
+  \href{https://arxiv.org/abs/2604.22312}{arXiv:2604.22312}}, April 2026.
+
+\bibitem{dalke2019chemfp}
+Andrew Dalke.
+\newblock The \texttt{chemfp} project.
+\newblock {\em Journal of Cheminformatics}, 11:76, 2019.
+
+\bibitem{rouhani2023mx}
+Bita Darvish~Rouhani, Ritchie Zhao, Venmugil Elango, Rasoul Shafipour, Mathew
+  Hall, Maral Mesmakhosroshahi, Ankit More, Levi Melnick, Maximilian Golub,
+  Girish Varatkar, Lei Shao, Gaurav Kolhe, Dimitry Melts, Jasper Klar, Renee
+  L'Heureux, Matt Perry, Doug Burger, Eric Chung, Zhaoxia~S. Deng, Sam
+  Naghshineh, Jongsoo Park, and Maxim Naumov.
+\newblock With shared microexponents, a little shifting goes a long way.
+\newblock In {\em Proceedings of the 50th Annual International Symposium on
+  Computer Architecture (ISCA)}, 2023.
+
+\bibitem{rouhani2023ocpmx}
+Bita Darvish~Rouhani, Ritchie Zhao, Ankit More, Mathew Hall, Alireza
+  Khodamoradi, Summer Deng, Dhruv Choudhary, Marius Cornea, Eric Dellinger,
+  Kristof Denolf, Stosic Dusan, Venmugil Elango, Maximilian Golub, Alexander
+  Heinecke, Phil James-Roxby, Dharmesh Jani, Gaurav Kolhe, Martin Langhammer,
+  Ada Li, Levi Melnick, Maral Mesmakhosroshahi, Andres Rodriguez, Michael
+  Schulte, Rasoul Shafipour, Lei Shao, Michael Siu, Pradeep Dubey, Paulius
+  Micikevicius, Maxim Naumov, Colin Verrilli, Ralph Wittig, Doug Burger, and
+  Eric Chung.
+\newblock Microscaling data formats for deep learning.
+\newblock {\em arXiv preprint
+  \href{https://arxiv.org/abs/2310.10537}{arXiv:2310.10537}}, 2023.
+
+\bibitem{moura2021lean4}
+Leonardo de~Moura and Sebastian Ullrich.
+\newblock The {Lean 4} theorem prover and programming language.
+\newblock In {\em Automated Deduction -- CADE 28}, pages 625--635, 2021.
+
+\bibitem{devries2002bond}
+Arjen~P. de~Vries, Nikos Mamoulis, Niels Nes, and Martin Kersten.
+\newblock Efficient $k$-{NN} search on vertically decomposed data.
+\newblock In {\em Proceedings of the 2002 ACM SIGMOD International Conference
+  on Management of Data}, pages 322--333, 2002.
+
+\bibitem{demmel2015repro}
+James Demmel and Hong~Diep Nguyen.
+\newblock Parallel reproducible summation.
+\newblock {\em IEEE Transactions on Computers}, 64(7):2060--2070, 2015.
+
+\bibitem{deng2026hyscale}
+Yangshen Deng, Xinjing Huang, Yulong Wang, Yunzhuo Liu, Jun Hu, Shuyong Tan,
+  Chun-Chih Tseng, Mingji Han, Ray Ying, Key Zhang, and Luo Mai.
+\newblock {HyScale}: Scaling long-context training for learned sparse
+  attention.
+\newblock {\em arXiv preprint
+  \href{https://arxiv.org/abs/2610.32057v3}{arXiv:2610.32057v3}}, October 2026.
+\newblock FlashTopK \S3.2 and App.~C.
+
+\bibitem{ding2011bmw}
+Shuai Ding and Torsten Suel.
+\newblock Faster top-$k$ document retrieval using block-max indexes.
+\newblock In {\em Proceedings of the 34th International ACM SIGIR Conference on
+  Research and Development in Information Retrieval}, pages 993--1002, 2011.
+
+\bibitem{dong2025xgrammar}
+Yixin Dong, Charlie~F. Ruan, Yaxing Cai, Ruihang Lai, Ziyi Xu, Yilong Zhao, and
+  Tianqi Chen.
+\newblock {XGrammar}: Flexible and efficient structured generation engine for
+  large language models.
+\newblock In {\em Proceedings of Machine Learning and Systems (MLSys)}, 2025.
+\newblock \href{https://arxiv.org/abs/2411.15100}{arXiv:2411.15100}.
+
+\bibitem{douze2024faiss}
+Matthijs Douze, Alexandr Guzhva, Chengqi Deng, Jeff Johnson, Gergely Szilvasy,
+  Pierre-Emmanuel Mazar{\'e}, Maria Lomeli, Lucas Hosseini, and Herv{\'e}
+  J{\'e}gou.
+\newblock The {Faiss} library.
+\newblock {\em arXiv preprint
+  \href{https://arxiv.org/abs/2401.08281}{arXiv:2401.08281}}, 2024.
+
+\bibitem{fagin2003ta}
+Ronald Fagin, Amnon Lotem, and Moni Naor.
+\newblock Optimal aggregation algorithms for middleware.
+\newblock {\em Journal of Computer and System Sciences}, 66(4):614--656, 2003.
+
+\bibitem{gao2023adsampling}
+Jianyang Gao and Cheng Long.
+\newblock High-dimensional approximate nearest neighbor search: with reliable
+  and efficient distance comparison operations.
+\newblock {\em Proceedings of the ACM on Management of Data (SIGMOD)},
+  1(2):1--27, 2023.
+
+\bibitem{gao2024rabitq}
+Jianyang Gao and Cheng Long.
+\newblock {RaBitQ}: Quantizing high-dimensional vectors with a theoretical
+  error bound for approximate nearest neighbor search.
+\newblock {\em Proceedings of the ACM on Management of Data (SIGMOD)},
+  2(3):1--27, 2024.
+
+\bibitem{gollapudi2023filtereddiskann}
+Siddharth Gollapudi, Neel Karia, Varun Sivashankar, Ravishankar Krishnaswamy,
+  Nikit Begwani, Swapnil Raz, Yiyong Lin, Yin Zhang, Neelam Mahapatro,
+  Premkumar Srinivasan, Amit Singh, and Harsha~Vardhan Simhadri.
+\newblock {Filtered-DiskANN}: Graph algorithms for approximate nearest neighbor
+  search with filters.
+\newblock In {\em Proceedings of the ACM Web Conference 2023 (WWW)}, pages
+  3406--3416, 2023.
+
+\bibitem{gritzmann1993zonotope}
+Peter Gritzmann and Victor Klee.
+\newblock Computational complexity of inner and outer $j$-radii of polytopes in
+  finite-dimensional normed spaces.
+\newblock {\em Mathematical Programming}, 59:163--213, 1993.
+
+\bibitem{higham2002asna}
+Nicholas~J. Higham.
+\newblock {\em Accuracy and Stability of Numerical Algorithms}.
+\newblock Society for Industrial and Applied Mathematics (SIAM), 2nd edition,
+  2002.
+
+\bibitem{jegou2011pq}
+Herv{\'e} J{\'e}gou, Matthijs Douze, and Cordelia Schmid.
+\newblock Product quantization for nearest neighbor search.
+\newblock {\em IEEE Transactions on Pattern Analysis and Machine Intelligence},
+  33(1):117--128, 2011.
+
+\bibitem{kulisch1986arithmetic}
+Ulrich~W. Kulisch and Willard~L. Miranker.
+\newblock The arithmetic of the digital computer: A new approach.
+\newblock {\em SIAM Review}, 28(1):1--40, 1986.
+
+\bibitem{leviathan2023speculative}
+Yaniv Leviathan, Matan Kalman, and Yossi Matias.
+\newblock Fast inference from transformers via speculative decoding.
+\newblock In {\em Proceedings of the 40th International Conference on Machine
+  Learning (ICML)}, 2023.
+\newblock \href{https://arxiv.org/abs/2211.17192}{arXiv:2211.17192}.
+
+\bibitem{li2008scancount}
+Chen Li, Jiaheng Lu, and Yiming Lu.
+\newblock Efficient merging and filtering algorithms for approximate string
+  searches.
+\newblock In {\em Proceedings of the 2008 IEEE 24th International Conference on
+  Data Engineering (ICDE)}, pages 257--266, 2008.
+
+\bibitem{li2017fexipro}
+Hui Li, Tsz~Nam Chan, Man~Lung Yiu, and Nikos Mamoulis.
+\newblock {FEXIPRO}: Fast and exact inner product retrieval in recommender
+  systems.
+\newblock In {\em Proceedings of the 2017 ACM SIGMOD International Conference
+  on Management of Data}, pages 835--850, 2017.
+
+\bibitem{specpilot2026}
+Kunjun Li, Wenhao Chai, Yihao Liang, Yuezhou Hu, Shuyao Xu, Yi~Pan, William~X.
+  Zheng, Kannan Ramchandran, Kurt Keutzer, and Jiantao Jiao.
+\newblock {SpecPilot}: Autonomous algorithm discovery and systems optimization
+  for speculative decoding.
+\newblock {\em arXiv preprint
+  \href{https://arxiv.org/abs/2611.02501}{arXiv:2611.02501}}, November 2026.
+
+\bibitem{liu2025csvdecode}
+Dong Liu, Shu Wang, Yanxuan Yu, Haisheng Wang, and Ben Lengerich.
+\newblock {CSV-Decode}: Certifiable sub-vocabulary decoding for efficient large
+  language model inference.
+\newblock {\em arXiv preprint
+  \href{https://arxiv.org/abs/2511.21702}{arXiv:2511.21702}}, November 2025.
+
+\bibitem{liu2026hpcops}
+Siran Liu, Yang Xue, Theo Tang, Changxu Shao, Qian Cheng, Haimeng Ren, Donghua
+  Jiang, Haipeng Ming, Lehua Ding, Zhonghan Lin, Shengying Wei, Wei Liu, Kai
+  Liu, and Jianchen Zhu.
+\newblock Sample-guided exact {Top-K} selection for long-context sparse
+  attention.
+\newblock {\em arXiv preprint
+  \href{https://arxiv.org/abs/2609.08450}{arXiv:2609.08450}}, September 2026.
+
+\bibitem{malkov2020hnsw}
+Yu~A. Malkov and D.~A. Yashunin.
+\newblock Efficient and robust approximate nearest neighbor search using
+  hierarchical navigable small world graphs.
+\newblock {\em IEEE Transactions on Pattern Analysis and Machine Intelligence},
+  42(4):824--836, 2020.
+
+\bibitem{mausberg2026verifier}
+Samuel Mausberg.
+\newblock The work a verifier needs: Certified {Int8} output heads that match a
+  production kernel's rounding.
+\newblock Zenodo, v1, \url{https://doi.org/10.5281/zenodo.23147447}, October
+  2026.
+
+\bibitem{meng2026dosa}
+Fanxu Meng and Taosong Fang.
+\newblock {DoSA}: Dots sparse attention.
+\newblock {\em arXiv preprint
+  \href{https://arxiv.org/abs/2610.13990}{arXiv:2610.13990}}, October 2026.
+
+\bibitem{llguidance2025}
+Micha{\l} Moskal and {Guidance AI Contributors}.
+\newblock \texttt{llguidance}: Super-fast structured outputs.
+\newblock \url{https://github.com/guidance-ai/llguidance}, 2025.
+\newblock Version 1.9.1 evaluated in this study.
+
+\bibitem{ozaki2012eft}
+Katsuhisa Ozaki, Takeshi Ogita, Shin'ichi Oishi, and Siegfried~M. Rump.
+\newblock Error-free transformations of matrix multiplication by using fast
+  routines of matrix multiplication and its applications.
+\newblock {\em Numerical Algorithms}, 59(1):95--118, 2012.
+
+\bibitem{patel2024acorn}
+Liana Patel, Peter Kraft, Carlos Guestrin, and Matei Zaharia.
+\newblock {ACORN}: Performant and predicate-agnostic search over vector
+  embeddings and structured data.
+\newblock {\em Proceedings of the ACM on Management of Data (SIGMOD)},
+  2(3):1--27, 2024.
+
+\bibitem{rhyner2026certisum}
+Steve Rhyner, Yubo Gao, Stefan de~Lasa, Sankeerth Durvasula, and Nandita
+  Vijaykumar.
+\newblock {CertiSum}: Bitwise-identical {MXFP4} training across platforms and
+  parallelism layouts.
+\newblock {\em arXiv preprint
+  \href{https://arxiv.org/abs/2611.21584}{arXiv:2611.21584}}, November 2026.
+
+\bibitem{rockafellar1970convex}
+R.~Tyrrell Rockafellar.
+\newblock {\em Convex Analysis}.
+\newblock Princeton University Press, 1970.
+
+\bibitem{swamidass2007bounds}
+S.~Joshua Swamidass and Pierre Baldi.
+\newblock Bounds and algorithms for fast exact searches of chemical
+  fingerprints in linear and sublinear time.
+\newblock {\em Journal of Chemical Information and Modeling}, 47(2):302--317,
+  2007.
+
+\bibitem{teflioudi2015lemp}
+Christina Teflioudi, Rainer Gemulla, and Olga Mykytiuk.
+\newblock {LEMP}: Fast retrieval of large entries in a matrix product.
+\newblock In {\em Proceedings of the 2015 ACM SIGMOD International Conference
+  on Management of Data}, pages 107--122, 2015.
+
+\bibitem{weber1998vafile}
+Roger Weber, Hans-J{\"o}rg Schek, and Stephen Blott.
+\newblock A quantitative analysis and performance study for similarity-search
+  methods in high-dimensional spaces.
+\newblock In {\em Proceedings of the 24th International Conference on Very
+  Large Data Bases (VLDB)}, pages 194--205, 1998.
+
+\bibitem{williams2009roofline}
+Samuel Williams, Andrew Waterman, and David Patterson.
+\newblock Roofline: An insightful visual performance model for multicore
+  architectures.
+\newblock {\em Communications of the ACM}, 52(4):65--76, 2009.
+
+\bibitem{yin2026litetopk}
+Ziqi Yin, Jianyang Gao, Peiqi Yin, Jiangneng Li, and Gao Cong.
+\newblock {LiteTopK}: Exploiting the curse of dimensionality for a fused
+  indexer-{TopK} kernel in long-context sparse attention.
+\newblock {\em arXiv preprint
+  \href{https://arxiv.org/abs/2607.11976}{arXiv:2607.11976}}, July 2026.
+
+\bibitem{zhao2026certex}
+Dongfang Zhao.
+\newblock {CertEx}: Exact visual retrieval at scale by certified exclusion.
+\newblock {\em arXiv preprint
+  \href{https://arxiv.org/abs/2610.21325}{arXiv:2610.21325}}, October 2026.
+
+\bibitem{zhao2026lychee}
+Dongfang Zhao.
+\newblock Lychee: Certified screening of inverted lists for high-recall vector
+  search.
+\newblock {\em arXiv preprint
+  \href{https://arxiv.org/abs/2610.30697}{arXiv:2610.30697}}, October 2026.
+
+\bibitem{zhao2019bindash}
+XiaoFei Zhao.
+\newblock {BinDash}, software for fast genome distance estimation on a typical
+  personal laptop.
+\newblock {\em Bioinformatics}, 35(4):671--673, 2019.
+
+\end{thebibliography}

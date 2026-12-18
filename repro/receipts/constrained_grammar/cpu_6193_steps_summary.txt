@@ -1,0 +1,114 @@
+steps: 6193; generations: 72
+edge tests: edge tests failing: 0 | edge tests failing: 0
+
+## Exactness (every step)
+ws workload steps | masked cert==prod (token+bits) | unmasked cert==prod | gather/dense/prod agree | exact-replay bit mismatches / rows checked | full-V row checks (mismatch+cert violations) | llama.cpp logits bitwise vs reference (mismatching floats) | llama argmax ok
+flexible func_enum 1033 | 1033/1033 | 1033/1033 | 1033/1033 | 0/22668 | nonzero on 0 steps | 0 over 1033 steps x 151936 | 1033/1033
+flexible nested_json 2125 | 2125/2125 | 2125/2125 | 2125/2125 | 0/132870 | nonzero on 0 steps | 0 over 2125 steps x 151936 | 2125/2125
+flexible tool_call 344 | 344/344 | 344/344 | 344/344 | 0/72418 | nonzero on 0 steps | 0 over 344 steps x 151936 | 344/344
+compact func_enum 674 | 674/674 | 674/674 | 674/674 | 0/25285 | nonzero on 0 steps | 0 over 674 steps x 151936 | 674/674
+compact nested_json 1727 | 1727/1727 | 1727/1727 | 1727/1727 | 0/124262 | nonzero on 0 steps | 0 over 1727 steps x 151936 | 1727/1727
+compact tool_call 290 | 290/290 | 290/290 | 290/290 | 0/57780 | nonzero on 0 steps | 0 over 290 steps x 151936 | 290/290
+TOTAL masked mismatches: 0 / 6193; unmasked mismatches: 0 / 6193; cert not applicable (non-finite): 0
+
+## Generations
+flexible func_enum: 12 gens, json_valid 12, accepting 12, status {'stopped': 12}, tokens median 87
+flexible nested_json: 12 gens, json_valid 12, accepting 12, status {'stopped': 12}, tokens median 170
+flexible tool_call: 12 gens, json_valid 12, accepting 12, status {'stopped': 12}, tokens median 30
+compact func_enum: 12 gens, json_valid 12, accepting 12, status {'stopped': 12}, tokens median 59
+compact nested_json: 12 gens, json_valid 12, accepting 12, status {'stopped': 12}, tokens median 139
+compact tool_call: 12 gens, json_valid 12, accepting 12, status {'stopped': 12}, tokens median 24
+
+## Allowed-set size |A| per step (V = 151,936)
+ws workload steps | p10 p50 p90 max | |A|=1 | <=16 | <=64 (tiny path) | <=1024 | 1025..V/2 | >V/2 (free text)
+flexible func_enum 1033 | 1 19 429 455 | 19.8% | 49.8% | 56.5% | 100.0% | 0.0% | 0.0%
+flexible nested_json 2125 | 1 812 147035 147103 | 10.3% | 18.3% | 21.0% | 55.5% | 0.3% | 44.2%
+flexible tool_call 344 | 1 425 147110 147110 | 15.7% | 39.5% | 43.9% | 75.3% | 0.0% | 24.7%
+compact func_enum 674 | 1 1 16 20 | 53.3% | 96.4% | 100.0% | 100.0% | 0.0% | 0.0%
+compact nested_json 1727 | 1 146883 146982 147028 | 19.9% | 35.6% | 35.6% | 37.9% | 0.6% | 61.5%
+compact tool_call 290 | 1 8 147032 147032 | 40.0% | 69.7% | 69.7% | 69.7% | 0.0% | 30.3%
+all all 6193 | 1 425 147031 147110 | 20.9% | 40.4% | 43.1% | 64.6% | 0.3% | 35.1%
+
+## Survivors (rows replayed exactly), Q8_0 -> 4+4 nibble screen, exact-leader seeding
+ws workload | unmasked lead p50/p90/p99/max (%V p50) | unmasked max-lb seed p50/p90/p99 | unmasked oracle floor p50/p90 | masked lead p50/p90/p99/max | masked lb seed p50/p90/p99 | masked oracle p50/p90 | masked/unmasked total | lazy hit | masked seed==winner
+flexible func_enum | 2/29/210/1113 (0.0013%) | 2/30/233 | 2/29 | 1/5/17/72 | 1/5/17 | 1/5 | 0.154 | 89.2% | 99.5%
+flexible nested_json | 2/51/544/3940 (0.0013%) | 2/62/839 | 2/51 | 1/49/520/2516 | 1/61/777 | 1/49 | 0.889 | 98.7% | 98.0%
+flexible tool_call | 3/50/3942/12549 (0.0020%) | 3/50/4369 | 3/47 | 2/45/2892/6010 | 2/45/3115 | 2/45 | 0.663 | 95.6% | 97.4%
+compact func_enum | 10/81/348/1329 (0.0066%) | 10/85/433 | 10/81 | 1/5/13/19 | 1/5/13 | 1/5 | 0.079 | 75.5% | 99.7%
+compact nested_json | 4/52/612/4560 (0.0026%) | 4/57/759 | 4/52 | 2/56/550/2336 | 2/62/714 | 2/56 | 0.895 | 93.9% | 97.9%
+compact tool_call | 6/70/2478/5893 (0.0039%) | 6/70/2548 | 6/70 | 2/55/2105/5497 | 2/57/2283 | 2/55 | 0.796 | 85.9% | 94.8%
+all all | 3/51/583/12549 (0.0020%) | 3/58/844 | 3/51 | 1/25/478/6010 | 1/27/707 | 1/25 | 0.718 | 92.5% | 98.2%
+Survivors in the large-set regime (|A| > 1024):
+  flexible nested_json: 946 steps, masked p50/p90/p99/max 6/160/785/2516 (p50 0.0041% of |A|), unmasked p50/p90 6/162
+  flexible tool_call: 85 steps, masked p50/p90/p99/max 15/425/4587/6010 (p50 0.0102% of |A|), unmasked p50/p90 16/448
+  compact nested_json: 1072 steps, masked p50/p90/p99/max 3/94/880/2336 (p50 0.0020% of |A|), unmasked p50/p90 3/99
+  compact tool_call: 88 steps, masked p50/p90/p99/max 12/482/5355/5497 (p50 0.0085% of |A|), unmasked p50/p90 18/573
+
+## Grammar-engine cost per step on the Ryzen 5600X (llguidance 1.9.1, Python call overhead included)
+ws workload | full bitmask us p50/p90/p99/max | single-token validate (lazy check) us p50/p90/p99 | validate_tokens vs mask bit disagreements
+flexible func_enum | 98/125/151/174 | 17/21/27 | 0/1033
+flexible nested_json | 119/269/565/1388 | 16/22/28 | 0/2125
+flexible tool_call | 110/219/386/405 | 16/21/25 | 0/344
+compact func_enum | 105/154/249/290 | 15/19/26 | 8/674
+compact nested_json | 183/311/655/1687 | 15/23/29 | 22/1727
+compact tool_call | 126/253/470/674 | 15/24/33 | 10/290
+
+## CPU head timings, 1 thread, Ryzen 5600X under live desktop load (CONTEXT ONLY; ms, medians; ratio of totals)
+ws workload | prod dense+mask | prod gather allowed | cert gathered (tiny<=64) | cert dense masked | cert unmasked | dense/cert-gathered totals | best-noncert/cert-gathered totals
+flexible func_enum | 9.088 | 0.009 | 0.008 | 7.202 | 7.265 | 190.54x | 1.13x
+flexible nested_json | 8.682 | 0.187 | 0.162 | 7.183 | 7.211 | 2.69x | 1.20x
+flexible tool_call | 8.283 | 0.104 | 0.093 | 7.104 | 7.155 | 4.57x | 1.15x
+compact func_enum | 9.893 | 0.004 | 0.003 | 7.337 | 7.408 | 2761.22x | 1.42x
+compact nested_json | 8.919 | 8.817 | 7.187 | 7.223 | 7.232 | 1.99x | 1.22x
+compact tool_call | 9.405 | 0.005 | 0.003 | 7.274 | 7.296 | 4.16x | 1.24x
+all all | 8.922 | 0.110 | 0.098 | 7.208 | 7.239 | 3.48x | 1.21x
+
+## GPU head-time model (internal-bench study measured dense times + byte model over the real per-step |A| and survivors)
+B1 = dense masked baseline (full GEMV + bitmask, what vLLM/XGrammar/llama.cpp do); B2 = best non-certified masked baseline (skip forced tokens, gather exact allowed rows when cheaper); cert = this design. Totals over all steps of the workload.
+gpu baseline ws workload | B1 ms/step | B2 ms/step | cert ms/step | cert vs B1 | cert vs B2 | dense unmasked cert (lazy-only design) vs B1
+GB10 INT8 dense (dp4a, 2.161 ms) flexible func_enum | 2.169 | 0.010 | 0.009 | 252.80x | 1.19x | 1.74x
+GB10 INT8 dense (dp4a, 2.161 ms) flexible nested_json | 2.169 | 0.968 | 0.559 | 3.88x | 1.73x | 1.74x
+GB10 INT8 dense (dp4a, 2.161 ms) flexible tool_call | 2.169 | 0.544 | 0.315 | 6.88x | 1.72x | 1.74x
+GB10 INT8 dense (dp4a, 2.161 ms) compact func_enum | 2.169 | 0.005 | 0.005 | 445.35x | 1.00x | 1.74x
+GB10 INT8 dense (dp4a, 2.161 ms) compact nested_json | 2.169 | 1.340 | 0.772 | 2.81x | 1.74x | 1.74x
+GB10 INT8 dense (dp4a, 2.161 ms) compact tool_call | 2.169 | 0.662 | 0.383 | 5.67x | 1.73x | 1.74x
+GB10 INT8 dense (dp4a, 2.161 ms) all all | 2.169 | 0.769 | 0.444 | 4.88x | 1.73x | 1.74x
+GB10 BF16 cuBLAS (5.927 ms) flexible func_enum | 5.935 | 0.014 | 0.009 | 682.94x | 1.57x | 4.47x
+GB10 BF16 cuBLAS (5.927 ms) flexible nested_json | 5.935 | 2.330 | 0.589 | 10.08x | 3.96x | 4.47x
+GB10 BF16 cuBLAS (5.927 ms) flexible tool_call | 5.935 | 1.307 | 0.333 | 17.83x | 3.93x | 4.47x
+GB10 BF16 cuBLAS (5.927 ms) compact func_enum | 5.935 | 0.005 | 0.005 | 1201.86x | 1.00x | 4.47x
+GB10 BF16 cuBLAS (5.927 ms) compact nested_json | 5.935 | 3.227 | 0.813 | 7.30x | 3.97x | 4.47x
+GB10 BF16 cuBLAS (5.927 ms) compact tool_call | 5.935 | 1.594 | 0.404 | 14.70x | 3.95x | 4.47x
+GB10 BF16 cuBLAS (5.927 ms) all all | 5.935 | 1.849 | 0.468 | 12.68x | 3.95x | 4.47x
+GB10 BF16 custom 94% SOL (4.424 ms) flexible func_enum | 4.432 | 0.014 | 0.009 | 510.00x | 1.57x | 3.27x
+GB10 BF16 custom 94% SOL (4.424 ms) flexible nested_json | 4.432 | 1.974 | 0.589 | 7.52x | 3.35x | 3.27x
+GB10 BF16 custom 94% SOL (4.424 ms) flexible tool_call | 4.432 | 1.106 | 0.334 | 13.29x | 3.32x | 3.27x
+GB10 BF16 custom 94% SOL (4.424 ms) compact func_enum | 4.432 | 0.005 | 0.005 | 897.52x | 1.00x | 3.27x
+GB10 BF16 custom 94% SOL (4.424 ms) compact nested_json | 4.432 | 2.735 | 0.813 | 5.45x | 3.36x | 3.27x
+GB10 BF16 custom 94% SOL (4.424 ms) compact tool_call | 4.432 | 1.348 | 0.404 | 10.96x | 3.33x | 3.27x
+GB10 BF16 custom 94% SOL (4.424 ms) all all | 4.432 | 1.568 | 0.468 | 9.47x | 3.35x | 3.27x
+5070Ti INT8 dense head_i8 (0.629 ms, scaled from 65k) flexible func_enum | 0.631 | 0.008 | 0.007 | 86.16x | 1.07x | 1.36x
+5070Ti INT8 dense head_i8 (0.629 ms, scaled from 65k) flexible nested_json | 0.631 | 0.284 | 0.176 | 3.58x | 1.61x | 1.36x
+5070Ti INT8 dense head_i8 (0.629 ms, scaled from 65k) flexible tool_call | 0.631 | 0.162 | 0.102 | 6.19x | 1.59x | 1.36x
+5070Ti INT8 dense head_i8 (0.629 ms, scaled from 65k) compact func_enum | 0.631 | 0.005 | 0.005 | 130.83x | 1.00x | 1.36x
+5070Ti INT8 dense head_i8 (0.629 ms, scaled from 65k) compact nested_json | 0.631 | 0.391 | 0.241 | 2.62x | 1.62x | 1.36x
+5070Ti INT8 dense head_i8 (0.629 ms, scaled from 65k) compact tool_call | 0.631 | 0.195 | 0.121 | 5.20x | 1.60x | 1.36x
+5070Ti INT8 dense head_i8 (0.629 ms, scaled from 65k) all all | 0.631 | 0.227 | 0.141 | 4.48x | 1.61x | 1.36x
+
+## End-to-end constrained greedy decode model (flagship c=1 step time includes its dense 1 B/weight head)
+S = unconstrained greedy step. Today: S + mask on the critical path (measured llguidance mean, serial) + B1. Ours: S - (dense - cert) with the mask computed on the CPU while the GPU runs the layers (hidden when mask p99 < layer time).
+gpu ws workload | S ms | today constrained ms (vs S) | B2 + overlapped mask ms (vs S) | ours ms (vs S) | ours vs today | ours vs B2 | mask p99 / layer time
+GB10 flexible func_enum | 6.897 | 7.001 (1.015) | 4.746 (0.688) | 4.744 (0.688) | 1.476x | 1.000x | 0.151 / 4.74 ms
+GB10 flexible nested_json | 6.897 | 7.069 (1.025) | 5.704 (0.827) | 5.294 (0.768) | 1.335x | 1.077x | 0.565 / 4.74 ms
+GB10 flexible tool_call | 6.897 | 7.044 (1.021) | 5.279 (0.766) | 5.051 (0.732) | 1.395x | 1.045x | 0.386 / 4.74 ms
+GB10 compact func_enum | 6.897 | 7.019 (1.018) | 4.740 (0.687) | 4.740 (0.687) | 1.481x | 1.000x | 0.249 / 4.74 ms
+GB10 compact nested_json | 6.897 | 7.103 (1.030) | 6.076 (0.881) | 5.507 (0.799) | 1.290x | 1.103x | 0.655 / 4.74 ms
+GB10 compact tool_call | 6.897 | 7.065 (1.024) | 5.397 (0.783) | 5.118 (0.742) | 1.380x | 1.055x | 0.470 / 4.74 ms
+GB10 all all | 6.897 | 7.060 (1.024) | 5.505 (0.798) | 5.180 (0.751) | 1.363x | 1.063x | 0.535 / 4.74 ms
+5070Ti flexible func_enum | 3.814 | 3.912 (1.026) | 3.193 (0.837) | 3.193 (0.837) | 1.225x | 1.000x | 0.151 / 3.19 ms
+5070Ti flexible nested_json | 3.814 | 3.980 (1.044) | 3.470 (0.910) | 3.361 (0.881) | 1.184x | 1.032x | 0.565 / 3.19 ms
+5070Ti flexible tool_call | 3.814 | 3.956 (1.037) | 3.347 (0.878) | 3.287 (0.862) | 1.203x | 1.018x | 0.386 / 3.19 ms
+5070Ti compact func_enum | 3.814 | 3.930 (1.031) | 3.190 (0.836) | 3.190 (0.836) | 1.232x | 1.000x | 0.249 / 3.19 ms
+5070Ti compact nested_json | 3.814 | 4.014 (1.053) | 3.576 (0.938) | 3.426 (0.898) | 1.172x | 1.044x | 0.655 / 3.19 ms
+5070Ti compact tool_call | 3.814 | 3.977 (1.043) | 3.380 (0.886) | 3.307 (0.867) | 1.203x | 1.022x | 0.470 / 3.19 ms
+5070Ti all all | 3.814 | 3.971 (1.041) | 3.412 (0.895) | 3.326 (0.872) | 1.194x | 1.026x | 0.535 / 3.19 ms

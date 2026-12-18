@@ -1,0 +1,1356 @@
+{
+  "ours_recall": {
+    "dmc_100k_all": {
+      "r1": 0.994,
+      "r10": 0.9947,
+      "r40": 0.99465,
+      "r100": 0.99497,
+      "gold_mrr10": 0.53832,
+      "gold_r10": 0.88235,
+      "n_gold": 34
+    },
+    "dmc_100k_acl10": {
+      "r1": 0.994,
+      "r10": 0.9945,
+      "r40": 0.99438,
+      "r100": 0.9951,
+      "gold_mrr10": null,
+      "gold_r10": null,
+      "n_gold": 0
+    },
+    "dmc_100k_acl01": {
+      "r1": 0.991,
+      "r10": 0.9942,
+      "r40": 0.99552,
+      "r100": 0.99595,
+      "gold_mrr10": null,
+      "gold_r10": null,
+      "n_gold": 0
+    },
+    "dmc_1m_all": {
+      "r1": 0.989,
+      "r10": 0.9933,
+      "r40": 0.9951,
+      "r100": 0.99547,
+      "gold_mrr10": 0.28697,
+      "gold_r10": 0.56303,
+      "n_gold": 238
+    },
+    "dmc_1m_acl10": {
+      "r1": 0.997,
+      "r10": 0.9945,
+      "r40": 0.9949,
+      "r100": 0.9951,
+      "gold_mrr10": null,
+      "gold_r10": null,
+      "n_gold": 0
+    },
+    "dmc_1m_acl01": {
+      "r1": 0.993,
+      "r10": 0.9943,
+      "r40": 0.9944,
+      "r100": 0.99558,
+      "gold_mrr10": null,
+      "gold_r10": null,
+      "n_gold": 0
+    },
+    "ivf1024_np16_all": {
+      "r1": 0.896,
+      "r10": 0.8778,
+      "r40": 0.8543,
+      "gold_mrr10": 0.26342,
+      "gold_r10": 0.52101,
+      "n_gold": 238
+    },
+    "ivf1024_np16_acl10": {
+      "r1": 0.889,
+      "r10": 0.8351,
+      "r40": 0.77587,
+      "gold_mrr10": null,
+      "gold_r10": null,
+      "n_gold": 0
+    },
+    "ivf1024_np16_acl01": {
+      "r1": 0.819,
+      "r10": 0.7131,
+      "r40": 0.57875,
+      "gold_mrr10": null,
+      "gold_r10": null,
+      "n_gold": 0
+    },
+    "ivf1024_np32_all": {
+      "r1": 0.938,
+      "r10": 0.9239,
+      "r40": 0.9086,
+      "gold_mrr10": 0.27512,
+      "gold_r10": 0.53361,
+      "n_gold": 238
+    },
+    "ivf1024_np32_acl10": {
+      "r1": 0.926,
+      "r10": 0.8906,
+      "r40": 0.85023,
+      "gold_mrr10": null,
+      "gold_r10": null,
+      "n_gold": 0
+    },
+    "ivf1024_np32_acl01": {
+      "r1": 0.876,
+      "r10": 0.7979,
+      "r40": 0.68998,
+      "gold_mrr10": null,
+      "gold_r10": null,
+      "n_gold": 0
+    },
+    "ivf1024_np64_all": {
+      "r1": 0.963,
+      "r10": 0.9523,
+      "r40": 0.94242,
+      "gold_mrr10": 0.27862,
+      "gold_r10": 0.54202,
+      "n_gold": 238
+    },
+    "ivf1024_np64_acl10": {
+      "r1": 0.944,
+      "r10": 0.9265,
+      "r40": 0.90105,
+      "gold_mrr10": null,
+      "gold_r10": null,
+      "n_gold": 0
+    },
+    "ivf1024_np64_acl01": {
+      "r1": 0.922,
+      "r10": 0.8622,
+      "r40": 0.78238,
+      "gold_mrr10": null,
+      "gold_r10": null,
+      "n_gold": 0
+    },
+    "ivf1024_np128_all": {
+      "r1": 0.975,
+      "r10": 0.9731,
+      "r40": 0.96808,
+      "gold_mrr10": 0.28419,
+      "gold_r10": 0.55462,
+      "n_gold": 238
+    },
+    "ivf1024_np128_acl10": {
+      "r1": 0.963,
+      "r10": 0.9576,
+      "r40": 0.9423,
+      "gold_mrr10": null,
+      "gold_r10": null,
+      "n_gold": 0
+    },
+    "ivf1024_np128_acl01": {
+      "r1": 0.959,
+      "r10": 0.9143,
+      "r40": 0.86335,
+      "gold_mrr10": null,
+      "gold_r10": null,
+      "n_gold": 0
+    }
+  },
+  "faiss_100k": [
+    {
+      "name": "FAISS IndexFlatIP (FP32)",
+      "configs": [
+        {
+          "threads": 1,
+          "acl": "all",
+          "k": 10,
+          "nq": 200,
+          "med_ms": 12.0489,
+          "p90_ms": 12.1689,
+          "recall_vs_fp32": null
+        },
+        {
+          "threads": 1,
+          "acl": "all",
+          "k": 40,
+          "nq": 200,
+          "med_ms": 12.0678,
+          "p90_ms": 12.2066,
+          "recall_vs_fp32": null
+        },
+        {
+          "threads": 1,
+          "acl": "acl10",
+          "k": 10,
+          "nq": 200,
+          "med_ms": 2.3156,
+          "p90_ms": 2.4183,
+          "recall_vs_fp32": null
+        },
+        {
+          "threads": 1,
+          "acl": "acl01",
+          "k": 10,
+          "nq": 200,
+          "med_ms": 0.2911,
+          "p90_ms": 0.3038,
+          "recall_vs_fp32": null
+        },
+        {
+          "threads": 4,
+          "acl": "all",
+          "k": 10,
+          "nq": 200,
+          "med_ms": 11.2518,
+          "p90_ms": 11.4066,
+          "recall_vs_fp32": 0.9988
+        },
+        {
+          "threads": 4,
+          "acl": "all",
+          "k": 40,
+          "nq": 200,
+          "med_ms": 11.3076,
+          "p90_ms": 11.7914,
+          "recall_vs_fp32": 0.99865
+        },
+        {
+          "threads": 4,
+          "acl": "acl10",
+          "k": 10,
+          "nq": 200,
+          "med_ms": 2.3276,
+          "p90_ms": 2.4565,
+          "recall_vs_fp32": 0.999
+        },
+        {
+          "threads": 4,
+          "acl": "acl01",
+          "k": 10,
+          "nq": 200,
+          "med_ms": 0.2914,
+          "p90_ms": 0.2998,
+          "recall_vs_fp32": 0.999
+        }
+      ],
+      "build_s": 0.1447,
+      "mem_mib": 292.97,
+      "bytes_per_vec": 3072.0,
+      "dynamic": {
+        "ins_1k_ms": 183.558,
+        "del_1k_ms": 25.98,
+        "del_supported": true,
+        "ins_10k_ms": 191.404,
+        "del_10k_ms": 32.54
+      }
+    },
+    {
+      "name": "FAISS Flat SQ8 (QT_8bit)",
+      "configs": [
+        {
+          "threads": 1,
+          "acl": "all",
+          "k": 10,
+          "nq": 200,
+          "med_ms": 6.4407,
+          "p90_ms": 6.599,
+          "recall_vs_fp32": null
+        },
+        {
+          "threads": 1,
+          "acl": "all",
+          "k": 40,
+          "nq": 200,
+          "med_ms": 6.4103,
+          "p90_ms": 6.4728,
+          "recall_vs_fp32": null
+        },
+        {
+          "threads": 1,
+          "acl": "acl10",
+          "k": 10,
+          "nq": 200,
+          "med_ms": 0.6622,
+          "p90_ms": 0.7205,
+          "recall_vs_fp32": null
+        },
+        {
+          "threads": 1,
+          "acl": "acl01",
+          "k": 10,
+          "nq": 200,
+          "med_ms": 0.2445,
+          "p90_ms": 0.2565,
+          "recall_vs_fp32": null
+        },
+        {
+          "threads": 4,
+          "acl": "all",
+          "k": 10,
+          "nq": 200,
+          "med_ms": 6.3902,
+          "p90_ms": 6.4485,
+          "recall_vs_fp32": 0.9937
+        },
+        {
+          "threads": 4,
+          "acl": "all",
+          "k": 40,
+          "nq": 200,
+          "med_ms": 6.4098,
+          "p90_ms": 6.675,
+          "recall_vs_fp32": 0.99352
+        },
+        {
+          "threads": 4,
+          "acl": "acl10",
+          "k": 10,
+          "nq": 200,
+          "med_ms": 0.6591,
+          "p90_ms": 0.717,
+          "recall_vs_fp32": 0.9938
+        },
+        {
+          "threads": 4,
+          "acl": "acl01",
+          "k": 10,
+          "nq": 200,
+          "med_ms": 0.2458,
+          "p90_ms": 0.2602,
+          "recall_vs_fp32": 0.9942
+        }
+      ],
+      "build_s": 0.1164,
+      "mem_mib": 73.25,
+      "bytes_per_vec": 768.1,
+      "dynamic": {
+        "ins_1k_ms": 44.907,
+        "del_1k_ms": 5.61,
+        "del_supported": true,
+        "ins_10k_ms": 49.809,
+        "del_10k_ms": 7.272
+      }
+    },
+    {
+      "name": "FAISS HNSWFlat M=16 efS=64",
+      "configs": [
+        {
+          "threads": 1,
+          "acl": "all",
+          "k": 10,
+          "nq": 500,
+          "med_ms": 0.246,
+          "p90_ms": 0.3,
+          "recall_vs_fp32": null
+        },
+        {
+          "threads": 1,
+          "acl": "all",
+          "k": 40,
+          "nq": 500,
+          "med_ms": 0.2494,
+          "p90_ms": 0.3023,
+          "recall_vs_fp32": null
+        },
+        {
+          "threads": 1,
+          "acl": "acl10",
+          "k": 10,
+          "nq": 500,
+          "med_ms": 0.2519,
+          "p90_ms": 0.305,
+          "recall_vs_fp32": null
+        },
+        {
+          "threads": 1,
+          "acl": "acl01",
+          "k": 10,
+          "nq": 500,
+          "med_ms": 0.2464,
+          "p90_ms": 0.3008,
+          "recall_vs_fp32": null
+        },
+        {
+          "threads": 4,
+          "acl": "all",
+          "k": 10,
+          "nq": 500,
+          "med_ms": 0.248,
+          "p90_ms": 0.2946,
+          "recall_vs_fp32": 0.9662
+        },
+        {
+          "threads": 4,
+          "acl": "all",
+          "k": 40,
+          "nq": 500,
+          "med_ms": 0.25,
+          "p90_ms": 0.3005,
+          "recall_vs_fp32": 0.93088
+        },
+        {
+          "threads": 4,
+          "acl": "acl10",
+          "k": 10,
+          "nq": 500,
+          "med_ms": 0.2485,
+          "p90_ms": 0.2999,
+          "recall_vs_fp32": 0.8419
+        },
+        {
+          "threads": 4,
+          "acl": "acl01",
+          "k": 10,
+          "nq": 500,
+          "med_ms": 0.2484,
+          "p90_ms": 0.3035,
+          "recall_vs_fp32": 0.4298
+        }
+      ],
+      "build_s": 29.9495,
+      "mem_mib": 306.73,
+      "bytes_per_vec": 3216.3,
+      "dynamic": {
+        "ins_1k_ms": 612.08,
+        "ins_10k_ms": 3783.508,
+        "del_supported": false
+      }
+    },
+    {
+      "name": "FAISS HNSWFlat M=16 efS=256",
+      "configs": [
+        {
+          "threads": 1,
+          "acl": "all",
+          "k": 10,
+          "nq": 500,
+          "med_ms": 0.8031,
+          "p90_ms": 0.9662,
+          "recall_vs_fp32": null
+        },
+        {
+          "threads": 1,
+          "acl": "all",
+          "k": 40,
+          "nq": 500,
+          "med_ms": 0.8054,
+          "p90_ms": 0.9684,
+          "recall_vs_fp32": null
+        },
+        {
+          "threads": 1,
+          "acl": "acl10",
+          "k": 10,
+          "nq": 500,
+          "med_ms": 0.8177,
+          "p90_ms": 0.9877,
+          "recall_vs_fp32": null
+        },
+        {
+          "threads": 1,
+          "acl": "acl01",
+          "k": 10,
+          "nq": 500,
+          "med_ms": 0.8118,
+          "p90_ms": 0.9717,
+          "recall_vs_fp32": null
+        },
+        {
+          "threads": 4,
+          "acl": "all",
+          "k": 10,
+          "nq": 500,
+          "med_ms": 0.8038,
+          "p90_ms": 0.9681,
+          "recall_vs_fp32": 0.9949
+        },
+        {
+          "threads": 4,
+          "acl": "all",
+          "k": 40,
+          "nq": 500,
+          "med_ms": 0.8232,
+          "p90_ms": 0.9936,
+          "recall_vs_fp32": 0.98952
+        },
+        {
+          "threads": 4,
+          "acl": "acl10",
+          "k": 10,
+          "nq": 500,
+          "med_ms": 0.8122,
+          "p90_ms": 0.9767,
+          "recall_vs_fp32": 0.9753
+        },
+        {
+          "threads": 4,
+          "acl": "acl01",
+          "k": 10,
+          "nq": 500,
+          "med_ms": 0.8067,
+          "p90_ms": 0.9743,
+          "recall_vs_fp32": 0.7696
+        }
+      ],
+      "build_s": 29.9495,
+      "mem_mib": 306.73,
+      "bytes_per_vec": 3216.3,
+      "dynamic": {
+        "ins_1k_ms": 612.08,
+        "ins_10k_ms": 3783.508,
+        "del_supported": false
+      }
+    },
+    {
+      "name": "FAISS HNSWFlat M=32 efS=256",
+      "configs": [
+        {
+          "threads": 1,
+          "acl": "all",
+          "k": 10,
+          "nq": 500,
+          "med_ms": 1.1258,
+          "p90_ms": 1.4198,
+          "recall_vs_fp32": null
+        },
+        {
+          "threads": 1,
+          "acl": "all",
+          "k": 40,
+          "nq": 500,
+          "med_ms": 1.1282,
+          "p90_ms": 1.4264,
+          "recall_vs_fp32": null
+        },
+        {
+          "threads": 1,
+          "acl": "acl10",
+          "k": 10,
+          "nq": 500,
+          "med_ms": 1.1936,
+          "p90_ms": 1.4906,
+          "recall_vs_fp32": null
+        },
+        {
+          "threads": 1,
+          "acl": "acl01",
+          "k": 10,
+          "nq": 500,
+          "med_ms": 1.1726,
+          "p90_ms": 1.4678,
+          "recall_vs_fp32": null
+        },
+        {
+          "threads": 4,
+          "acl": "all",
+          "k": 10,
+          "nq": 500,
+          "med_ms": 1.11,
+          "p90_ms": 1.391,
+          "recall_vs_fp32": 0.9964
+        },
+        {
+          "threads": 4,
+          "acl": "all",
+          "k": 40,
+          "nq": 500,
+          "med_ms": 1.1109,
+          "p90_ms": 1.3877,
+          "recall_vs_fp32": 0.99435
+        },
+        {
+          "threads": 4,
+          "acl": "acl10",
+          "k": 10,
+          "nq": 500,
+          "med_ms": 1.1199,
+          "p90_ms": 1.3965,
+          "recall_vs_fp32": 0.9881
+        },
+        {
+          "threads": 4,
+          "acl": "acl01",
+          "k": 10,
+          "nq": 500,
+          "med_ms": 1.1543,
+          "p90_ms": 1.4239,
+          "recall_vs_fp32": 0.8398
+        }
+      ],
+      "build_s": 41.0886,
+      "mem_mib": 318.93,
+      "bytes_per_vec": 3344.2,
+      "dynamic": {
+        "ins_1k_ms": 770.39,
+        "ins_10k_ms": 5253.693,
+        "del_supported": false
+      }
+    },
+    {
+      "name": "FAISS HNSWSQ8 M=16 efS=64",
+      "configs": [
+        {
+          "threads": 1,
+          "acl": "all",
+          "k": 10,
+          "nq": 500,
+          "med_ms": 0.1873,
+          "p90_ms": 0.2299,
+          "recall_vs_fp32": null
+        },
+        {
+          "threads": 1,
+          "acl": "all",
+          "k": 40,
+          "nq": 500,
+          "med_ms": 0.1855,
+          "p90_ms": 0.2283,
+          "recall_vs_fp32": null
+        },
+        {
+          "threads": 1,
+          "acl": "acl10",
+          "k": 10,
+          "nq": 500,
+          "med_ms": 0.1936,
+          "p90_ms": 0.2414,
+          "recall_vs_fp32": null
+        },
+        {
+          "threads": 1,
+          "acl": "acl01",
+          "k": 10,
+          "nq": 500,
+          "med_ms": 0.1852,
+          "p90_ms": 0.2277,
+          "recall_vs_fp32": null
+        },
+        {
+          "threads": 4,
+          "acl": "all",
+          "k": 10,
+          "nq": 500,
+          "med_ms": 0.1875,
+          "p90_ms": 0.2319,
+          "recall_vs_fp32": 0.9635
+        },
+        {
+          "threads": 4,
+          "acl": "all",
+          "k": 40,
+          "nq": 500,
+          "med_ms": 0.1862,
+          "p90_ms": 0.2303,
+          "recall_vs_fp32": 0.92953
+        },
+        {
+          "threads": 4,
+          "acl": "acl10",
+          "k": 10,
+          "nq": 500,
+          "med_ms": 0.1867,
+          "p90_ms": 0.2304,
+          "recall_vs_fp32": 0.8426
+        },
+        {
+          "threads": 4,
+          "acl": "acl01",
+          "k": 10,
+          "nq": 500,
+          "med_ms": 0.1835,
+          "p90_ms": 0.2269,
+          "recall_vs_fp32": 0.4313
+        }
+      ],
+      "build_s": 15.9897,
+      "mem_mib": 87.01,
+      "bytes_per_vec": 912.4,
+      "dynamic": {
+        "ins_1k_ms": 318.578,
+        "ins_10k_ms": 2061.282,
+        "del_supported": false
+      }
+    },
+    {
+      "name": "FAISS HNSWSQ8 M=16 efS=256",
+      "configs": [
+        {
+          "threads": 1,
+          "acl": "all",
+          "k": 10,
+          "nq": 500,
+          "med_ms": 0.595,
+          "p90_ms": 0.7459,
+          "recall_vs_fp32": null
+        },
+        {
+          "threads": 1,
+          "acl": "all",
+          "k": 40,
+          "nq": 500,
+          "med_ms": 0.577,
+          "p90_ms": 0.7231,
+          "recall_vs_fp32": null
+        },
+        {
+          "threads": 1,
+          "acl": "acl10",
+          "k": 10,
+          "nq": 500,
+          "med_ms": 0.5891,
+          "p90_ms": 0.736,
+          "recall_vs_fp32": null
+        },
+        {
+          "threads": 1,
+          "acl": "acl01",
+          "k": 10,
+          "nq": 500,
+          "med_ms": 0.5775,
+          "p90_ms": 0.7263,
+          "recall_vs_fp32": null
+        },
+        {
+          "threads": 4,
+          "acl": "all",
+          "k": 10,
+          "nq": 500,
+          "med_ms": 0.598,
+          "p90_ms": 0.7485,
+          "recall_vs_fp32": 0.9896
+        },
+        {
+          "threads": 4,
+          "acl": "all",
+          "k": 40,
+          "nq": 500,
+          "med_ms": 0.5871,
+          "p90_ms": 0.7368,
+          "recall_vs_fp32": 0.98533
+        },
+        {
+          "threads": 4,
+          "acl": "acl10",
+          "k": 10,
+          "nq": 500,
+          "med_ms": 0.6041,
+          "p90_ms": 0.749,
+          "recall_vs_fp32": 0.9724
+        },
+        {
+          "threads": 4,
+          "acl": "acl01",
+          "k": 10,
+          "nq": 500,
+          "med_ms": 0.6026,
+          "p90_ms": 0.7422,
+          "recall_vs_fp32": 0.7734
+        }
+      ],
+      "build_s": 15.9897,
+      "mem_mib": 87.01,
+      "bytes_per_vec": 912.4,
+      "dynamic": {
+        "ins_1k_ms": 318.578,
+        "ins_10k_ms": 2061.282,
+        "del_supported": false
+      }
+    },
+    {
+      "name": "FAISS HNSWSQ8 M=32 efS=256",
+      "configs": [
+        {
+          "threads": 1,
+          "acl": "all",
+          "k": 10,
+          "nq": 500,
+          "med_ms": 0.7992,
+          "p90_ms": 1.034,
+          "recall_vs_fp32": null
+        },
+        {
+          "threads": 1,
+          "acl": "all",
+          "k": 40,
+          "nq": 500,
+          "med_ms": 0.8215,
+          "p90_ms": 1.0522,
+          "recall_vs_fp32": null
+        },
+        {
+          "threads": 1,
+          "acl": "acl10",
+          "k": 10,
+          "nq": 500,
+          "med_ms": 0.8123,
+          "p90_ms": 1.0458,
+          "recall_vs_fp32": null
+        },
+        {
+          "threads": 1,
+          "acl": "acl01",
+          "k": 10,
+          "nq": 500,
+          "med_ms": 0.8055,
+          "p90_ms": 1.0439,
+          "recall_vs_fp32": null
+        },
+        {
+          "threads": 4,
+          "acl": "all",
+          "k": 10,
+          "nq": 500,
+          "med_ms": 0.8054,
+          "p90_ms": 1.0449,
+          "recall_vs_fp32": 0.9921
+        },
+        {
+          "threads": 4,
+          "acl": "all",
+          "k": 40,
+          "nq": 500,
+          "med_ms": 0.8098,
+          "p90_ms": 1.033,
+          "recall_vs_fp32": 0.98982
+        },
+        {
+          "threads": 4,
+          "acl": "acl10",
+          "k": 10,
+          "nq": 500,
+          "med_ms": 0.8135,
+          "p90_ms": 1.0525,
+          "recall_vs_fp32": 0.9838
+        },
+        {
+          "threads": 4,
+          "acl": "acl01",
+          "k": 10,
+          "nq": 500,
+          "med_ms": 0.8081,
+          "p90_ms": 1.0566,
+          "recall_vs_fp32": 0.8372
+        }
+      ],
+      "build_s": 19.771,
+      "mem_mib": 99.21,
+      "bytes_per_vec": 1040.3,
+      "dynamic": {
+        "ins_1k_ms": 397.916,
+        "ins_10k_ms": 2676.681,
+        "del_supported": false
+      }
+    }
+  ],
+  "faiss_1m": [
+    {
+      "name": "FAISS IVFSQ8-1024 np=16",
+      "configs": [
+        {
+          "threads": 1,
+          "acl": "all",
+          "k": 10,
+          "nq": 200,
+          "med_ms": 1.415,
+          "p90_ms": 1.9017,
+          "recall_vs_fp32": null
+        },
+        {
+          "threads": 1,
+          "acl": "all",
+          "k": 40,
+          "nq": 200,
+          "med_ms": 1.484,
+          "p90_ms": 1.938,
+          "recall_vs_fp32": null
+        },
+        {
+          "threads": 1,
+          "acl": "acl10",
+          "k": 10,
+          "nq": 200,
+          "med_ms": 0.3911,
+          "p90_ms": 0.496,
+          "recall_vs_fp32": null
+        },
+        {
+          "threads": 1,
+          "acl": "acl01",
+          "k": 10,
+          "nq": 200,
+          "med_ms": 0.1511,
+          "p90_ms": 0.1833,
+          "recall_vs_fp32": null
+        },
+        {
+          "threads": 4,
+          "acl": "all",
+          "k": 10,
+          "nq": 200,
+          "med_ms": 1.4692,
+          "p90_ms": 1.9679,
+          "recall_vs_fp32": 0.8814
+        },
+        {
+          "threads": 4,
+          "acl": "all",
+          "k": 40,
+          "nq": 200,
+          "med_ms": 1.4833,
+          "p90_ms": 1.9613,
+          "recall_vs_fp32": 0.8581
+        },
+        {
+          "threads": 4,
+          "acl": "acl10",
+          "k": 10,
+          "nq": 200,
+          "med_ms": 0.3913,
+          "p90_ms": 0.5029,
+          "recall_vs_fp32": 0.8323
+        },
+        {
+          "threads": 4,
+          "acl": "acl01",
+          "k": 10,
+          "nq": 200,
+          "med_ms": 0.1632,
+          "p90_ms": 0.1951,
+          "recall_vs_fp32": 0.7173
+        }
+      ],
+      "build_s": 8.6241,
+      "mem_mib": 743.07,
+      "bytes_per_vec": 779.2,
+      "dynamic": {
+        "ins_1k_ms": 5.748,
+        "ins_10k_ms": 40.903,
+        "del_1k_ms": 1.016,
+        "del_supported": true
+      }
+    },
+    {
+      "name": "FAISS IVFSQ8-1024 np=32",
+      "configs": [
+        {
+          "threads": 1,
+          "acl": "all",
+          "k": 10,
+          "nq": 200,
+          "med_ms": 2.9087,
+          "p90_ms": 3.74,
+          "recall_vs_fp32": null
+        },
+        {
+          "threads": 1,
+          "acl": "all",
+          "k": 40,
+          "nq": 200,
+          "med_ms": 2.922,
+          "p90_ms": 3.7378,
+          "recall_vs_fp32": null
+        },
+        {
+          "threads": 1,
+          "acl": "acl10",
+          "k": 10,
+          "nq": 200,
+          "med_ms": 0.7295,
+          "p90_ms": 0.8985,
+          "recall_vs_fp32": null
+        },
+        {
+          "threads": 1,
+          "acl": "acl01",
+          "k": 10,
+          "nq": 200,
+          "med_ms": 0.2424,
+          "p90_ms": 0.2946,
+          "recall_vs_fp32": null
+        },
+        {
+          "threads": 4,
+          "acl": "all",
+          "k": 10,
+          "nq": 200,
+          "med_ms": 2.9106,
+          "p90_ms": 3.6751,
+          "recall_vs_fp32": 0.9241
+        },
+        {
+          "threads": 4,
+          "acl": "all",
+          "k": 40,
+          "nq": 200,
+          "med_ms": 2.8952,
+          "p90_ms": 3.6435,
+          "recall_vs_fp32": 0.9092
+        },
+        {
+          "threads": 4,
+          "acl": "acl10",
+          "k": 10,
+          "nq": 200,
+          "med_ms": 0.7383,
+          "p90_ms": 0.9067,
+          "recall_vs_fp32": 0.8887
+        },
+        {
+          "threads": 4,
+          "acl": "acl01",
+          "k": 10,
+          "nq": 200,
+          "med_ms": 0.2473,
+          "p90_ms": 0.306,
+          "recall_vs_fp32": 0.802
+        }
+      ],
+      "build_s": 8.6241,
+      "mem_mib": 743.07,
+      "bytes_per_vec": 779.2,
+      "dynamic": {
+        "ins_1k_ms": 5.748,
+        "ins_10k_ms": 40.903,
+        "del_1k_ms": 1.016,
+        "del_supported": true
+      }
+    },
+    {
+      "name": "FAISS IVFSQ8-1024 np=64",
+      "configs": [
+        {
+          "threads": 1,
+          "acl": "all",
+          "k": 10,
+          "nq": 200,
+          "med_ms": 5.6774,
+          "p90_ms": 6.5997,
+          "recall_vs_fp32": null
+        },
+        {
+          "threads": 1,
+          "acl": "all",
+          "k": 40,
+          "nq": 200,
+          "med_ms": 5.6839,
+          "p90_ms": 6.6409,
+          "recall_vs_fp32": null
+        },
+        {
+          "threads": 1,
+          "acl": "acl10",
+          "k": 10,
+          "nq": 200,
+          "med_ms": 1.4584,
+          "p90_ms": 1.7307,
+          "recall_vs_fp32": null
+        },
+        {
+          "threads": 1,
+          "acl": "acl01",
+          "k": 10,
+          "nq": 200,
+          "med_ms": 0.4188,
+          "p90_ms": 0.4854,
+          "recall_vs_fp32": null
+        },
+        {
+          "threads": 4,
+          "acl": "all",
+          "k": 10,
+          "nq": 200,
+          "med_ms": 5.6752,
+          "p90_ms": 6.644,
+          "recall_vs_fp32": 0.9534
+        },
+        {
+          "threads": 4,
+          "acl": "all",
+          "k": 40,
+          "nq": 200,
+          "med_ms": 5.6354,
+          "p90_ms": 6.7034,
+          "recall_vs_fp32": 0.94468
+        },
+        {
+          "threads": 4,
+          "acl": "acl10",
+          "k": 10,
+          "nq": 200,
+          "med_ms": 1.4714,
+          "p90_ms": 1.7292,
+          "recall_vs_fp32": 0.9289
+        },
+        {
+          "threads": 4,
+          "acl": "acl01",
+          "k": 10,
+          "nq": 200,
+          "med_ms": 0.4161,
+          "p90_ms": 0.4937,
+          "recall_vs_fp32": 0.8689
+        }
+      ],
+      "build_s": 8.6241,
+      "mem_mib": 743.07,
+      "bytes_per_vec": 779.2,
+      "dynamic": {
+        "ins_1k_ms": 5.748,
+        "ins_10k_ms": 40.903,
+        "del_1k_ms": 1.016,
+        "del_supported": true
+      }
+    },
+    {
+      "name": "FAISS IVFSQ8-1024 np=128",
+      "configs": [
+        {
+          "threads": 1,
+          "acl": "all",
+          "k": 10,
+          "nq": 200,
+          "med_ms": 10.9103,
+          "p90_ms": 12.22,
+          "recall_vs_fp32": null
+        },
+        {
+          "threads": 1,
+          "acl": "all",
+          "k": 40,
+          "nq": 200,
+          "med_ms": 10.8924,
+          "p90_ms": 12.175,
+          "recall_vs_fp32": null
+        },
+        {
+          "threads": 1,
+          "acl": "acl10",
+          "k": 10,
+          "nq": 200,
+          "med_ms": 2.8332,
+          "p90_ms": 3.2293,
+          "recall_vs_fp32": null
+        },
+        {
+          "threads": 1,
+          "acl": "acl01",
+          "k": 10,
+          "nq": 200,
+          "med_ms": 0.762,
+          "p90_ms": 0.8737,
+          "recall_vs_fp32": null
+        },
+        {
+          "threads": 4,
+          "acl": "all",
+          "k": 10,
+          "nq": 200,
+          "med_ms": 10.9524,
+          "p90_ms": 12.2533,
+          "recall_vs_fp32": 0.9709
+        },
+        {
+          "threads": 4,
+          "acl": "all",
+          "k": 40,
+          "nq": 200,
+          "med_ms": 10.9046,
+          "p90_ms": 12.2403,
+          "recall_vs_fp32": 0.96732
+        },
+        {
+          "threads": 4,
+          "acl": "acl10",
+          "k": 10,
+          "nq": 200,
+          "med_ms": 2.96,
+          "p90_ms": 3.3038,
+          "recall_vs_fp32": 0.9572
+        },
+        {
+          "threads": 4,
+          "acl": "acl01",
+          "k": 10,
+          "nq": 200,
+          "med_ms": 0.7702,
+          "p90_ms": 0.8694,
+          "recall_vs_fp32": 0.921
+        }
+      ],
+      "build_s": 8.6241,
+      "mem_mib": 743.07,
+      "bytes_per_vec": 779.2,
+      "dynamic": {
+        "ins_1k_ms": 5.748,
+        "ins_10k_ms": 40.903,
+        "del_1k_ms": 1.016,
+        "del_supported": true
+      }
+    },
+    {
+      "name": "FAISS HNSWSQ8-1M M=16 efS=64",
+      "configs": [
+        {
+          "threads": 1,
+          "acl": "all",
+          "k": 10,
+          "nq": 200,
+          "med_ms": 0.2204,
+          "p90_ms": 0.3105,
+          "recall_vs_fp32": null
+        },
+        {
+          "threads": 1,
+          "acl": "all",
+          "k": 40,
+          "nq": 200,
+          "med_ms": 0.2214,
+          "p90_ms": 0.3083,
+          "recall_vs_fp32": null
+        },
+        {
+          "threads": 1,
+          "acl": "acl10",
+          "k": 10,
+          "nq": 200,
+          "med_ms": 0.2061,
+          "p90_ms": 0.2909,
+          "recall_vs_fp32": null
+        },
+        {
+          "threads": 1,
+          "acl": "acl01",
+          "k": 10,
+          "nq": 200,
+          "med_ms": 0.1917,
+          "p90_ms": 0.2678,
+          "recall_vs_fp32": null
+        },
+        {
+          "threads": 4,
+          "acl": "all",
+          "k": 10,
+          "nq": 200,
+          "med_ms": 0.1901,
+          "p90_ms": 0.2611,
+          "recall_vs_fp32": 0.9439
+        },
+        {
+          "threads": 4,
+          "acl": "all",
+          "k": 40,
+          "nq": 200,
+          "med_ms": 0.2008,
+          "p90_ms": 0.281,
+          "recall_vs_fp32": 0.91055
+        },
+        {
+          "threads": 4,
+          "acl": "acl10",
+          "k": 10,
+          "nq": 200,
+          "med_ms": 0.2041,
+          "p90_ms": 0.2843,
+          "recall_vs_fp32": 0.8289
+        },
+        {
+          "threads": 4,
+          "acl": "acl01",
+          "k": 10,
+          "nq": 200,
+          "med_ms": 0.2029,
+          "p90_ms": 0.2801,
+          "recall_vs_fp32": 0.3665
+        }
+      ],
+      "build_s": 154.62,
+      "mem_mib": 870.0,
+      "bytes_per_vec": 912.3,
+      "dynamic": {
+        "ins_1k_ms": 181.683,
+        "ins_10k_ms": 1301.864,
+        "del_supported": false
+      }
+    },
+    {
+      "name": "FAISS HNSWSQ8-1M M=16 efS=256",
+      "configs": [
+        {
+          "threads": 1,
+          "acl": "all",
+          "k": 10,
+          "nq": 200,
+          "med_ms": 0.6292,
+          "p90_ms": 0.9208,
+          "recall_vs_fp32": null
+        },
+        {
+          "threads": 1,
+          "acl": "all",
+          "k": 40,
+          "nq": 200,
+          "med_ms": 0.6452,
+          "p90_ms": 0.9289,
+          "recall_vs_fp32": null
+        },
+        {
+          "threads": 1,
+          "acl": "acl10",
+          "k": 10,
+          "nq": 200,
+          "med_ms": 0.6444,
+          "p90_ms": 0.9208,
+          "recall_vs_fp32": null
+        },
+        {
+          "threads": 1,
+          "acl": "acl01",
+          "k": 10,
+          "nq": 200,
+          "med_ms": 0.6576,
+          "p90_ms": 0.9413,
+          "recall_vs_fp32": null
+        },
+        {
+          "threads": 4,
+          "acl": "all",
+          "k": 10,
+          "nq": 200,
+          "med_ms": 0.6329,
+          "p90_ms": 0.9151,
+          "recall_vs_fp32": 0.9756
+        },
+        {
+          "threads": 4,
+          "acl": "all",
+          "k": 40,
+          "nq": 200,
+          "med_ms": 0.6322,
+          "p90_ms": 0.9091,
+          "recall_vs_fp32": 0.97132
+        },
+        {
+          "threads": 4,
+          "acl": "acl10",
+          "k": 10,
+          "nq": 200,
+          "med_ms": 0.651,
+          "p90_ms": 0.9258,
+          "recall_vs_fp32": 0.9513
+        },
+        {
+          "threads": 4,
+          "acl": "acl01",
+          "k": 10,
+          "nq": 200,
+          "med_ms": 0.6186,
+          "p90_ms": 0.8928,
+          "recall_vs_fp32": 0.6817
+        }
+      ],
+      "build_s": 154.62,
+      "mem_mib": 870.0,
+      "bytes_per_vec": 912.3,
+      "dynamic": {
+        "ins_1k_ms": 181.683,
+        "ins_10k_ms": 1301.864,
+        "del_supported": false
+      }
+    }
+  ]
+}

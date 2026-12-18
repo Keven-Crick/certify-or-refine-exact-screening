@@ -1,0 +1,55 @@
+== exactness / recompute (verify, every token) ==
+head token_embd.weight (tied): V=151936 D=1024 Q8_0 165.3 MB
+radius K=7.50119066 (fp slack 0.000159 of 7.5G), weights==-128: 0
+tokens 17705 (decode 8192, teacher-forced 9513)
+k=1: mismatches 0 / 17705 tokens; rows recomputed median 66 p90 1161 max 23529 (median 0.043% of V)
+k=10: mismatches 0 / 17705 tokens; rows recomputed median 2646 p90 8308 max 48528 (median 1.742% of V)
+k=40: mismatches 0 / 17705 tokens; rows recomputed median 10528 p90 23154 max 74374 (median 6.929% of V)
+harness baseline vs llama_decode top-40 (idx+bits+greedy): 0 mismatches / 8192 decode tokens
+stage-2 reconstruction full-row bit check: 0 mismatching rows / 455808
+greedy decode: 8192 tokens, certified!=baseline on 0
+  k= 1 rows recomputed: median 12 (0.008% V) p90 602 p99 3041 max 12048 (7.9% V)
+  k=10 rows recomputed: median 2352 (1.548% V) p90 6695 p99 14062 max 26135 (17.2% V)
+  k=40 rows recomputed: median 9508 (6.258% V) p90 21119 p99 43373 max 62836 (41.4% V)
+  top1-top2 logit margin: median 3.257 p10 0.3262 min 0.000010
+teacher-forced: 9513 tokens, certified!=baseline on 0
+  k= 1 rows recomputed: median 142 (0.093% V) p90 1687 p99 8433 max 23529 (15.5% V)
+  k=10 rows recomputed: median 3041 (2.002% V) p90 9536 p99 26133 max 48528 (31.9% V)
+  k=40 rows recomputed: median 11420 (7.516% V) p90 24948 p99 48969 max 74374 (49.0% V)
+  top1-top2 logit margin: median 0.992 p10 0.1464 min 0.000080
+== adversarial ==
+adv x=0: cert top1 0 base 0 nexact 151936 (100.0% V) time base 15.31 ms cert 31.31 ms ratio 0.489
+adv gaussian k=1: equal 1 nexact 36111 (23.8% V)
+adv gaussian k=40: equal 1 nexact 75797 (49.9% V)
+adv near-tie (bisected top-2 crossings, both sides, k=1 and 10): 400/400 equal; k=1 rows recomputed mean 0.470% V, max 21917
+adv duplicate rows 1479==739: base top1 739 cert top1 739 (first-index rule) top10 equal 1 nexact 21872/45689
+== bench-1t-kind0-k1.tsv: 1500 paired calls, 5 reps, load1 7.0-7.4 ==
+  baseline ms: median 15.71 p10 15.38 p90 16.20
+  certified ms: median 10.30 p10 10.12 p90 11.10
+  paired per-token speedup: median 1.525x  IQR [1.496, 1.546]  p10 1.439 p90 1.566  min 0.972
+  ratio of totals 1.506x; per-rep ratio of totals 1.510 1.507 1.504 1.503 1.505
+  rows recomputed median 125 p90 1436 max 21872; top-1 agree 1500/1500
+== bench-1t-kind1-k1.tsv: 1500 paired calls, 5 reps, load1 7.8-8.1 ==
+  baseline ms: median 16.24 p10 15.69 p90 21.53
+  certified ms: median 10.47 p10 10.17 p90 13.57
+  paired per-token speedup: median 1.559x  IQR [1.537, 1.595]  p10 1.507 p90 1.626  min 0.688
+  ratio of totals 1.564x; per-rep ratio of totals 1.551 1.543 1.589 1.551 1.583
+  rows recomputed median 14 p90 628 max 4735; top-1 agree 1500/1500
+== bench-1t-kind1-k40.tsv: 450 paired calls, 3 reps, load1 7.6-8.0 ==
+  baseline ms: median 21.32 p10 16.37 p90 22.20
+  certified ms: median 17.76 p10 14.78 p90 23.16
+  paired per-token speedup: median 1.177x  IQR [1.050, 1.297]  p10 0.910 p90 1.390  min 0.488
+  ratio of totals 1.140x; per-rep ratio of totals 1.149 1.151 1.120
+  rows recomputed median 9251 p90 21316 max 51184; top-1 agree 450/450
+== bench-2t-kind0-k1.tsv: 1500 paired calls, 5 reps, load1 6.8-7.7 ==
+  baseline ms: median 10.87 p10 8.31 p90 11.38
+  certified ms: median 6.91 p10 5.45 p90 7.87
+  paired per-token speedup: median 1.554x  IQR [1.489, 1.597]  p10 1.377 p90 1.628  min 0.685
+  ratio of totals 1.516x; per-rep ratio of totals 1.522 1.503 1.505 1.535 1.514
+  rows recomputed median 125 p90 1436 max 21872; top-1 agree 1500/1500
+== bench-2t-kind1-k1.tsv: 1500 paired calls, 5 reps, load1 7.2-8.2 ==
+  baseline ms: median 11.14 p10 10.83 p90 16.04
+  certified ms: median 6.95 p10 6.68 p90 8.47
+  paired per-token speedup: median 1.604x  IQR [1.548, 1.638]  p10 1.459 p90 1.682  min 0.318
+  ratio of totals 1.574x; per-rep ratio of totals 1.565 1.558 1.587 1.563 1.596
+  rows recomputed median 14 p90 628 max 4735; top-1 agree 1500/1500

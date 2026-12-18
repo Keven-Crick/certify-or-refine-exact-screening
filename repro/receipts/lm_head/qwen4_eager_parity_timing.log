@@ -1,0 +1,5 @@
+even n= 8 dense/screen means 102.909 92.2916 mean delta ms/tok 10.6174 wins 8 mean p50 head diff 2.8377
+odd n= 8 dense/screen means 95.4659 99.7908 mean delta ms/tok -4.3249 wins 1 mean p50 head diff 2.8322
+all n= 16 dense/screen means 99.1874 96.0412 mean delta ms/tok 3.1462 wins 9 mean p50 head diff 2.835
+dense median recorded head ms 4.3408 mean all steps 99.186729296875 mean step31 4.45631875
+screen median recorded head ms 1.492 mean all steps 96.04061015625 mean step31 1.593325

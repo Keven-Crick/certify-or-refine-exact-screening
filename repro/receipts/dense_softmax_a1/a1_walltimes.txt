@@ -1,0 +1,10 @@
+{"ntok": 32768, "prefill_wall_s": 1493.3, "text_sha256": "f3d767cfef2d77d1a0a9805fcf016cb0e67b16be6042876abb3fa2eadd3dcf19"}
+ggml32k wall 1498.65 s peak_rss 6737532 KB
+{"ntok": 32768, "prefill_wall_s": 2475.8, "text_sha256": "4476ff61d3d172a1a60fcb68512198796f9a654db8e0f1c5425f0f59685fd7e7"}
+moby32k wall 2482.90 s peak_rss 6812744 KB
+violations {'P16/box': 0, 'P16/int4g': 0, 'P16/int4g-peel16': 0, 'P16/fp8': 0, 'P16/e5m2': 0, 'P4/box': 0, 'P4/split2': 0} wall 2447
+ggml32k eval wall 2447.01 s peak_rss 1447184 KB
+violations {'P16/box': 0, 'P16/int4g': 0, 'P16/int4g-peel16': 0, 'P16/fp8': 0, 'P16/e5m2': 0, 'P4/box': 0, 'P4/split2': 0} wall 1483
+moby32k eval wall 1482.71 s peak_rss 1445920 KB
+violations {'P16/box': 0, 'P16/int4g': 0, 'P16/int4g-peel16': 0, 'P16/fp8': 0, 'P16/e5m2': 0, 'P4/box': 0, 'P4/split2': 0} wall 81
+qwen4 eval wall 80.99 s peak_rss 1372508 KB

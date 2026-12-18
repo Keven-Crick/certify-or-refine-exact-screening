@@ -1,0 +1,541 @@
+\documentclass[10pt,letterpaper]{article}
+
+\usepackage[margin=0.85in,top=0.85in,bottom=0.88in,headheight=19pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{colortbl}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage[most]{tcolorbox}
+\usepackage{xurl}
+\usepackage[
+  colorlinks=true,
+  linkcolor=NavyAccent,
+  citecolor=TealAccent,
+  urlcolor=NavyAccent,
+  pdftitle={Certify or Refine: A Predictive Law for When Cheap Representations Make Exact Computation Faster},
+  pdfauthor={Keven Crick},
+  pdfsubject={Certified Low-Bit Screening, Exact Top-K Selection, Sparse Attention, and Order-Invariant Arithmetic}
+]{hyperref}
+\emergencystretch=2.4em
+
+% Cohesive colorblind-safe palette matching vector figures
+\definecolor{NavyAccent}{HTML}{1B3B6F}
+\definecolor{TealAccent}{HTML}{0F766E}
+\definecolor{AmberAccent}{HTML}{B45309}
+\definecolor{CrimsonAccent}{HTML}{B91C1C}
+\definecolor{SlateText}{HTML}{334155}
+\definecolor{TintBlue}{HTML}{F0F5FA}
+\definecolor{TintTeal}{HTML}{F0FDFA}
+\definecolor{TintRose}{HTML}{FEF2F2}
+\definecolor{RowShade}{HTML}{F8FAFC}
+
+% Crisp section headings
+\titleformat{\section}{\large\bfseries\color{NavyAccent}}{\thesection}{0.7em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{SlateText}}{\thesubsection}{0.6em}{}
+\titleformat{\subsubsection}{\small\bfseries\color{SlateText}}{\thesubsubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{12pt plus 3pt minus 2pt}{4.5pt plus 1pt}
+\titlespacing*{\subsection}{0pt}{8.5pt plus 2pt minus 1pt}{3pt plus 1pt}
+
+% Caption styling
+\captionsetup{font=small,labelfont={bf,color=NavyAccent},skip=5pt}
+
+% Header & footer
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{SlateText}\textit{Certify or Refine: A Predictive Law for Exact Low-Bit Screening}}
+\fancyhead[R]{\footnotesize\color{SlateText}Preprint --- December 2026}
+\fancyfoot[C]{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{NavyAccent!35}\leaders\hrule height \headrulewidth\hfill}}
+
+% Theorem environments
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+% Styled callout boxes
+\newtcolorbox{lawbox}[1]{
+  enhanced, breakable, colback=TintBlue, colframe=NavyAccent,
+  boxrule=0.8pt, arc=2.5pt, left=7pt, right=7pt, top=5pt, bottom=5pt,
+  title={\textbf{#1}}, fonttitle=\small\bfseries, coltitle=white,
+  colbacktitle=NavyAccent, attach boxed title to top left={yshift=-2mm,xshift=4mm},
+  boxed title style={arc=2pt,boxrule=0pt,top=2pt,bottom=2pt,left=6pt,right=6pt}
+}
+\newtcolorbox{negbox}[1]{
+  enhanced, breakable, colback=TintRose, colframe=CrimsonAccent,
+  boxrule=0.8pt, arc=2.5pt, left=7pt, right=7pt, top=5pt, bottom=5pt,
+  title={\textbf{#1}}, fonttitle=\small\bfseries, coltitle=white,
+  colbacktitle=CrimsonAccent, attach boxed title to top left={yshift=-2mm,xshift=4mm},
+  boxed title style={arc=2pt,boxrule=0pt,top=2pt,bottom=2pt,left=6pt,right=6pt}
+}
+\newtcolorbox{contractbox}[1]{
+  enhanced, colback=TintTeal, colframe=TealAccent,
+  boxrule=0.8pt, arc=2.5pt, left=7pt, right=7pt, top=5pt, bottom=5pt,
+  title={\textbf{#1}}, fonttitle=\small\bfseries, coltitle=white,
+  colbacktitle=TealAccent, attach boxed title to top left={yshift=-2mm,xshift=4mm},
+  boxed title style={arc=2pt,boxrule=0pt,top=2pt,bottom=2pt,left=6pt,right=6pt}
+}
+
+% Math helpers
+\newcommand{\norm}[1]{\left\lVert #1 \right\rVert}
+\newcommand{\abs}[1]{\left\lvert #1 \right\rvert}
+\newcommand{\inner}[2]{\left\langle #1, #2 \right\rangle}
+\newcommand{\relu}[1]{\left[#1\right]_+}
+\newcommand{\fl}{\operatorname{fl}}
+\newcommand{\nextup}{\operatorname{nextafter}_{+\infty}}
+
+\begin{document}
+
+% Clean academic title block
+\begin{center}
+  {\LARGE\bfseries\color{NavyAccent} Certify or Refine: A Predictive Law for When Cheap Representations Make Exact Computation Faster}\\[6pt]
+  {\normalsize\color{SlateText}\textit{Certified Low-Bit Screening Across Molecular Search, Vector Retrieval, Language-Model Decoding,\\ Sparse Attention, and Pinned Low-Precision Arithmetic Contracts}}\\[10pt]
+  {\normalsize\textbf{Keven Crick}}\\
+  {\small Independent Researcher}\\[4pt]
+  {\footnotesize\color{SlateText}Preprint --- December 2026}
+\end{center}
+\vspace{2pt}
+
+\begin{abstract}
+\noindent
+Exact top-$K$ selection, threshold retrieval, and order-invariant inner-product evaluation over large dense tables are routinely bottlenecked by memory read bandwidth on modern CPUs and GPUs. Filter-and-refine screening with low-precision proxies (from VA-File and BitBound to certified sparse-attention and vocabulary screens) can break the full-precision bandwidth ceiling with zero approximation error---yet in practice, low-bit screening frequently fails to beat strong baselines or even slows execution down despite large modeled reductions in memory traffic. Rather than claiming algorithmic priority over classical branch-and-bound screening, we formulate a \textbf{five-condition predictive operating law}---combining four hardware/geometry performance conditions (a cold-DRAM proxy-byte ceiling, a compute/batch crossover $B^\star$ and Amdahl bound, a deterministic tail-separation and warp-survival law, and a structural-index dominance boundary) with a fifth condition on pinned arithmetic and ISA contracts (illustrated by an order-invariant MXFP4 binary32 accumulation case study)---and validate it \emph{retrospectively} across seven positive workload regimes and six verified negative laws and \emph{prospectively} on unseen 256K-context real attention traces, with held-out checks on real quantized model weights.
+
+Verification tiers are strictly separated throughout: \texttt{V2} denotes independent internal clean-room rebuild, second-host, or separate-harness verification within the same independent research group (not replication by an external third-party laboratory), while \texttt{V1} covers single-harness records, \emph{desk-reviewed} audits of archived raw logs without live re-execution, and \emph{peer-reported} internal runs without local re-execution. Across \textbf{internally reproduced (\texttt{V2})} single-query bandwidth-bound workloads lacking tighter structural indexes, contiguous bit-plane and XOR-fold screening delivers exact isolated-kernel speedups (each matching its baseline's pinned arithmetic contract with zero mismatches) of \textbf{11.48$\times$} (ARM64 Cortex-X925, 4T) and \textbf{10.54$\times$} (x86 AVX2, 1T) on 2.47M ChEMBL~35 chemical fingerprints, \textbf{2.89--2.92$\times$} matched-reference on 248K-vocabulary GPU LM heads (the optional v1.0.0 signed-scale defect is fixed in \texttt{v1.0.1}, where an independent fresh 128-state real-weight re-capture yields \textbf{2.83$\times$} default / \textbf{2.81$\times$} fixed signed summed ratios at $M{=}K{=}1$ and \textbf{1.96$\times$} / \textbf{3.23$\times$} summed ratios at $K{=}10$ with $0/254.3\text{M}$ bound violations, alongside historical bimodal $K{=}10$ summed ratios of 1.564$\times$ vs.\ misleading 3.829$\times$ medians), \textbf{2.80--3.15$\times$} (BF16) and \textbf{1.59--1.68$\times$} ($\text{Q8\_0}$) over mask-skipping gather (\texttt{B2}) on GB10 grammar-constrained decoding, \textbf{1.94$\times$} on CPU 1M doubly mean-centred INT8 embeddings ($K{=}10$), and \textbf{1.45$\times$} on CPU $\text{Q8\_0}$ LM heads (diluting via Amdahl's law to $1.095\times$ end-to-end at 128 tokens and $1.00\times$ at 2,048 tokens). Across \textbf{single-harness / desk-reviewed (\texttt{V1})} workloads, we observe \textbf{2.904$\times$} (1T desk-reviewed from raw logs) and \textbf{3.264$\times$} (16T peer-reported without local re-execution) separately deployed at 114.56M PubChem scale, \textbf{2.411$\times$} ($3{+}5$) and \textbf{1.919$\times$} ($4{+}4$) at $K{=}1$ (\textbf{1.709$\times$} $4{+}4$ at $K{=}10$) on GPU 1M MS MARCO embeddings, \textbf{2.81$\times$} live RTX~3050 grammar head speedup over \texttt{B2} (under emulated $3.2\,\text{ms}$ body overlap), and \textbf{1.72--1.75$\times$} on sealed 256K unseen sparse-attention decode replays against BF16 \texttt{split1} (\textbf{1.27--1.37$\times$} vs.\ a matched clean-room unpruned fused BF16 control, yet only $+5.72\%$ end-to-end in a 40-layer BF16 eager decoder---a production NO-GO). Equally important, six measured negative laws verify that byte reduction is necessary but insufficient: dense softmax attention yields \textbf{0.0\%} net $\text{q4\_0}$ KV skip; batched 6-bit sparse-attention screening drops to \textbf{0.62--0.70$\times$} despite a 1.97--2.08$\times$ modeled byte cut; GPU 1M vector screening crosses below parity at $B^\star \approx 5\text{--}6$ ($0.81\times$ at $B{=}8$); flat screens lose to AABB trees ($0.25\times$) and inverted ScanCount (57\% of queries); our prospective pre-kernel falsifier kills 4+4 QSA bit-planes before kernel implementation (57.5\% element / 97.2\% warp survival) while validating an atomic-free regional recovery certificate ($r_g{=}256$, 18.1\% bad CTAs; measured $-70.3\text{--}71.1\%$ GB10 median retry latency, retry-only) and an $O(H)$-per-key polynomial Gram affine majorant for arbitrary head count $H$; and in a subsequent held-out retrodiction across two real captures and two context lengths (272 queries), a 1/32 pilot recovers survivor counts to \textbf{3.6--4.1\%} median error (small-slack INT8) and \textbf{0.86--1.3\%} (4-bit collapse) with \textbf{100\% (272/272)} stage-1 go/kill gate accuracy.
+\end{abstract}
+
+% ============================================================================
+\section{Introduction}
+\label{sec:intro}
+
+Exact selection over large dense tables---finding the top-$K$ or above-threshold entries under a pinned inner-product or similarity metric---underpins cheminformatics screening, filtered vector retrieval, large-vocabulary language-model (LM) decoding, grammar-constrained generation, and learned sparse-attention indexing. On modern CPUs and GPUs, single-query ($B{=}1$) exact evaluation is overwhelmingly \emph{memory-bandwidth-bound}: well-tuned SIMD or CUDA kernels already sustain 90--100\% of DRAM read bandwidth while reading hundreds to thousands of bytes per candidate row.
+
+When approximation is forbidden---for example, in regulated molecular search, audit-grade retrieval, lossless neural compression, grammar-constrained decoding, or exact sparse-attention selection---practitioners face an apparent wall. \textbf{Certified low-bit screening} breaks this wall without changing a single output ID or score bit. The unifying pattern, which we call \emph{certify or refine} (Figure~\ref{fig:pipeline}), reads a compact, contiguous coarse representation of every candidate, computes an exact worst-case score enclosure $[L_i, U_i]$ around the true reference score $s_i$, establishes a valid cutoff $g$, and evaluates the full-precision representation only on surviving rows ($U_i \ge g$, typically 0.01\%--2\% of the table), falling back deterministically whenever an optimistic cutoff under-fills or a candidate buffer overflows.
+
+Yet practitioners routinely discover that low-bit screening is deceptively fragile. An encoding that cuts modeled DRAM traffic by $2.1\times$ can run $1.6\times$ \emph{slower} on real GPU silicon; a $4{+}4$-bit split that delivers a $1.9\text{--}2.4\times$ win on 1M 768-dimensional embeddings can collapse to 97.2\% warp survival on 256K 128-dimensional sparse-attention keys; a kernel that beats a dense scan by $4.3\times$ can still lose to a simple inverted index; and a single subtle packing tie bug or fused multiply-add (FMA) contraction can silently break exactness even when an abstract theorem has been machine-checked in Lean~4.
+
+\paragraph{Central Question and Narrow Claim of Contribution.}
+We ask: \emph{Under what mathematical and hardware conditions does reading a cheaper representation make exact computation faster, and how can an engineer predict---before writing a SIMD or CUDA kernel---when screening will win or fail?} We do \textbf{not} claim algorithmic priority over classical filter-and-refine retrieval (VA-File~\cite{weber1998vafile}, Fagin's TA~\cite{fagin2003ta}, BitBound~\cite{swamidass2007bounds}, FEXIPRO~\cite{li2017fexipro}), sparse-attention top-$K$ kernels (FlashTopK~\cite{deng2026hyscale}, DoSA~\cite{meng2026dosa}), or certified MXFP4 summation (CertiSum~\cite{rhyner2026certisum}). Instead, our contributions are fourfold:
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{A Five-Condition Predictive Operating Law (Section~\ref{sec:theory}):} We unify four quantitative hardware/geometry performance conditions---cold-DRAM proxy-byte ceilings (Law~1), compute/batch crossovers $B^\star$ and Amdahl ceilings (Law~2), deterministic survivor and warp-survival sandwiches plus regime-dependent tail laws (Law~3), and structural-index dominance (Law~4)---with a fifth condition on pinned arithmetic and ISA contracts (Law~5, including an order-invariant MXFP4 exact-accumulation case study), rigorously separating unconditional mathematical bounds, model-dependent analytical approximations, and empirical hardware regularities.
+  \item \textbf{Polynomial Arbitrary-\texorpdfstring{$H$}{H} Joint-Head Majorant and Formal Scope Boundaries (Sections~\ref{sec:theory}--\ref{sec:contracts}):} We prove an $O(H^2 D)$-preprocessed, $O(H)$-per-key polynomial Gram affine majorant (Theorem~\ref{thm:affine-majorant}) whose integer combinatorial core is machine-checked in Lean~4 (\texttt{GramAffine.lean}) and which dominates the separated positive-Gram bound pointwise without $2^H$ enumeration (strictly iff some head has $C_h < 0$ with positive slope $r a_h + b b_h > 0$), pair it with an unbounded counterexample showing joint additive bounding fails for general monotone objectives, and bundle \textbf{five} self-contained Lean~4 modules alongside three constructive numerical/implementation failure witnesses (signed-scale tie bugs, FP32 accumulation-order flips, and MXFP4 $\Delta e{=}7$ 8/16-ULP reversals plus real-weight $K{=}896$ $\Delta e{=}9$ spans).
+  \item \textbf{Retrospective Cross-Domain Atlas Including Every Verified Kill (Sections~\ref{sec:positive}--\ref{sec:negatives}):} We evaluate \textbf{seven} positive workload regimes across six domains alongside \textbf{six} verified negative laws across \textbf{seven} CPU/GPU microarchitectures, strictly segregating verification tiers (\texttt{V2} internal clean-room/second-host reproduction within the same research group vs.\ \texttt{V1} single-harness/desk-reviewed/peer-reported vs.\ \texttt{U1} negative law vs.\ \texttt{Sim} binary32 simulation), reporting matched clean-room comparators and end-to-end Amdahl dilution, and banning modeled byte ratios from measured speedup claims.
+  \item \textbf{Prospective Pre-Kernel Falsification and Held-Out Pilot Retrodiction (Section~\ref{sec:prospective}):} Formulated prior to kernel measurement on 20 unseen 256K real sparse-attention banks ($10.49\text{M}$ exact checks, zero bound violations), our prospective falsifier confirms the GPU deferred-query kill, kills $4{+}4$ QSA bit-planes before writing CUDA, validates an atomic-free regional recovery certificate ($r_g{=}256$, $1{,}028\,\text{B}$ summary table; measured $-70.3\text{--}71.1\%$ GB10 median retry latency), and audits Theorem~\ref{thm:affine-majorant} on real $H{=}4$ traces (independently replicated by a second implementation) and synthetic $H \in \{8, 16, 32, 64\}$. In a subsequent held-out retrodiction across two real captures and two context lengths (256K/512K, 272 queries), a 1/32 pilot alone reproduces survivor counts to $3.6\text{--}4.1\%$ median error (INT8 first-order) and $0.86\text{--}1.3\%$ (4-bit integral) while classifying the stage-1 go/kill gate correctly on $272/272$ ($100\%$) queries.
+\end{enumerate}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig5_unified_pipeline_and_decision.pdf}
+  \caption{\textbf{The Certify-or-Refine Pipeline and Five-Condition Predictive Law.} Exact selection screening (Laws~1--4) and pinned arithmetic contracts (Law~5, including exact low-precision accumulation) share a certify-or-refine gate: evaluate a cheap representation under a pinned contract, check a soundness certificate, and refine only uncertified items. All five operating conditions must hold simultaneously for reliable exact speedups; violating any condition predicts a verified negative law.}
+  \label{fig:pipeline}
+\end{figure}
+
+% ============================================================================
+\section{Related Work and Honest Prior-Art Attribution}
+\label{sec:related}
+
+Every algorithmic building block of certified low-bit screening has deep prior literature. Table~\ref{tab:prior-art} positions our synthesis honestly against primary sources, each verified live against its arXiv, Crossref, or repository record.
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Prior-Art Positioning Matrix.} We credit established mechanisms explicitly and restrict our novelty claims to the unified five-condition operating law, polynomial Gram affine majorant (and its real-trace audit), cross-domain negative-law atlas, prospective pre-kernel falsification, and held-out pilot retrodiction.}
+\label{tab:prior-art}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.35cm}>{\raggedright\arraybackslash}p{3.05cm}>{\raggedright\arraybackslash}p{4.65cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Lineage} & \textbf{Primary References} & \textbf{Established Prior Mechanism} & \textbf{Scope Gap Addressed Here} \\
+\midrule
+Cheminformatics \& Sketches & Swamidass--Baldi~\cite{swamidass2007bounds}, Baldi et al.~\cite{baldi2008xor}, \texttt{chemfp}~\cite{dalke2019chemfp}, BinDash~\cite{zhao2019bindash}, ScanCount~\cite{li2008scancount} & Exact popcount BitBound, XOR-fold Tanimoto bounds, DRAM-roof SIMD scans, $b$-bit MinHash, inverted overlap counting & Contiguous 16/32/64\,B multi-plane layout, integer $D_{\max}$, 16-row SIMD kernels, lock-free shared leader, ScanCount index dominance boundary \\
+\rowcolor{RowShade}
+Vector \& IR Retrieval & Fagin TA~\cite{fagin2003ta}, VA-File~\cite{weber1998vafile}, BOND~\cite{devries2002bond}, PQ~\cite{jegou2011pq}, BMW~\cite{ding2011bmw}, LEMP~\cite{teflioudi2015lemp}, FEXIPRO~\cite{li2017fexipro}, HNSW~\cite{malkov2020hnsw}, ADSampling~\cite{gao2023adsampling}, RaBitQ~\cite{gao2024rabitq}, Faiss~\cite{douze2024faiss}, Filtered-DiskANN~\cite{gollapudi2023filtereddiskann}, ACORN~\cite{patel2024acorn}, CertEx/Lychee~\cite{zhao2026certex,zhao2026lychee} & Sequential low-bit filter-and-refine, residual centroid quantization, bounded randomized distance checks, graph/filtered ANN, GPU FP16 exclusion & Zero-extra-weight-byte contiguous $4{+}4$/$3{+}5$ bit-planes with explicit directed-rounding bounds, batch crossover $B^\star$, L3-resident 1\% ACL vs.\ post-filtered HNSW caveat, 768-d cluster-skip kill \\
+LM-Head \& Grammar Screening & CSV-Decode~\cite{liu2025csvdecode}, Mausberg~\cite{mausberg2026verifier}, Bonner~\cite{bonner2026exactlmhead}, SpecPilot~\cite{specpilot2026}, XGrammar~\cite{dong2025xgrammar}, \texttt{llguidance}~\cite{llguidance2025}, Spec.\ Dec.~\cite{leviathan2023speculative} & Cluster centroid-plus-radius sub-vocab certification~\cite{liu2025csvdecode}, certified INT8 production-rounding heads~\cite{mausberg2026verifier}, bit-exact large-vocab heads~\cite{bonner2026exactlmhead}, speculative decoding~\cite{specpilot2026}, overlapped CFG bitmasks~\cite{dong2025xgrammar,llguidance2025} & Grouped 4-bit exact-leader ablation ($238.7\times$ count drop) vs.\ rowwise INT8 max-LB control, bimodal mask hybrid dispatch, signed-tie \& FP32-order witnesses, Amdahl E2E collapse \\
+\rowcolor{RowShade}
+Sparse-Attention Selectors & HyScale v3 FlashTopK~\cite{deng2026hyscale}, DoSA~\cite{meng2026dosa}, LiteTopK~\cite{yin2026litetopk}, HPC-Ops~\cite{liu2026hpcops}, GVR~\cite{cheng2026gvr} & Optimistic strided pilot + DoSA bounds + exact rescore + overflow redo + radix tie-break & 132\,B cold-DRAM / FP8 wall, $O(H)$ Gram affine majorant + real-trace audit, clean-room FlashTopK/E4M3 controls, 40-layer E2E NO-GO, batched INT6 ALU kill, 1/32 pilot 4+4 kill, $r_g{=}256$ recovery \\
+Exact Low-Precision Arithmetic & CertiSum~\cite{rhyner2026certisum}, Kulisch~\cite{kulisch1986arithmetic}, Ozaki~\cite{ozaki2012eft}, ReproBLAS~\cite{demmel2015repro}, OCP MX~\cite{rouhani2023mx,rouhani2023ocpmx} & Order-invariant MXFP4 FP32 certification \& recomputation, binned/sliced exact summation & Pinned arithmetic-contract unification (Law~5), block-16/32 (8/16-ULP) witness table, exact binary32 $e_{\min}$ \& signed-zero boundaries, real Qwen4 ($K{=}128$) \& Qwen2.5 ($K{=}896$) span census \\
+\rowcolor{RowShade}
+Performance \& Formal Foundations & Roofline~\cite{williams2009roofline}, Higham~\cite{higham2002asna}, Lean~4~\cite{moura2021lean4}, Rockafellar~\cite{rockafellar1970convex}, Gritzmann--Klee~\cite{gritzmann1993zonotope} & Bandwidth/compute ridge model, IEEE-754 error bounds, zonotope support \& NP-hardness & Operationalizing roofline + deterministic tail/warp bounds + formal proof boundaries into a falsifiable five-condition operating law \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Three prior-art boundaries require explicit emphasis. First, for learned sparse-attention selection, \textbf{HyScale~v3 FlashTopK}~\cite[\S3.2, App.~C]{deng2026hyscale} already combines optimistic strided sampling, DoSA-certified~\cite{meng2026dosa} upper-bound pruning, exact survivor rescoring, deterministic GPU fallback on under-quorum or overflow, and deterministic radix tie-breaking; accordingly, we treat the pilot--quorum commit composition as \emph{prior art}, and evaluate narrow, quantified deltas (132\,B all-head INT8 proxy, two-term query residual, exact small-$H$ vs.\ polynomial $O(H)$ Gram affine bounds, clean-room controls, and an atomic-free regional recovery certificate). Second, for order-invariant MXFP4 accumulation, \textbf{CertiSum}~\cite{rhyner2026certisum} already certifies native FP32 accumulation of block-scaled FP4 products and recomputes uncertified outputs exactly; our contribution in Law~5 is strictly framing exact accumulation alongside exact selection under pinned arithmetic contracts, establishing exact binary32 range and signed-zero hypotheses, and auditing real model weights at $K{=}128$ and $K{=}896$. Third, in vector retrieval, centering around corpus or IVF k-means centroids is classical in residual product/scalar quantization~\cite{jegou2011pq,douze2024faiss,gao2024rabitq} and randomized distance bounds~\cite{gao2023adsampling}; our focus is quantifying how double mean-centering shrinks \emph{deterministic} bit-plane radii on 1M real passages and characterizing where flat exact screens beat post-filtered HNSW~\cite{malkov2020hnsw} (while noting that filter-aware graph indexes such as Filtered-DiskANN~\cite{gollapudi2023filtereddiskann} and ACORN~\cite{patel2024acorn} target the same regime). Similarly, in LM-head screening, CSV-Decode~\cite{liu2025csvdecode} uses offline vocabulary clustering with geometric centroid-plus-radius upper bounds for certifiable exact top-$k$ and $\varepsilon$-certified softmax sub-vocabulary decoding, while Mausberg~\cite{mausberg2026verifier} and Bonner~\cite{bonner2026exactlmhead} established certified production-rounding INT8/low-bit vocabulary heads and SpecPilot~\cite{specpilot2026} targets speculative-decoding systems; our controlled comparator (\texttt{specpilot\_i8\_maxlb}) isolates a matched rowwise INT8 max-lower-bound baseline against grouped 4-bit exact-leader seeding.
+
+% ============================================================================
+\section{Unified Theoretical Framework and Five-Condition Predictive Law}
+\label{sec:theory}
+
+\subsection{The Certify-or-Refine Contract and Exactness Lemmas}
+\label{sec:certify-refine}
+
+Let $\mathcal{I} = \{0, \dots, N-1\}$ ($N \ge 1$) index a table of items, and let $s_i = \operatorname{ref\_score}(w_i, x) \in \mathbb{R}$ denote the exact deterministic score computed under a \emph{pinned} arithmetic contract (specified dtype, rounding mode, reduction order, and subnormal behavior). Equip $(s_i, i)$ with the canonical deterministic total order $\succ$: $(s_a, a) \succ (s_b, b)$ iff $s_a > s_b$, or $s_a = s_b$ (canonicalizing $-0.0 = +0.0$) and $a < b$.
+
+\begin{lemma}[Certify-or-Refine Exactness; Discrete Core Machine-Checked over $\mathbb{Z}$ and $\mathbb{N}$]
+\label{lem:exactness}
+Let $N \ge 1$. Suppose Stage~1 computes for every $i \in \mathcal{I}$ a sound enclosure $L_i \le s_i \le U_i$ written in midpoint--radius form $L_i = m_i - R_i$, $U_i = m_i + R_i$ with $R_i \ge 0$ (retaining any nonfinite bound conservatively), and produces a cutoff $g \in \mathbb{R}$ and duplicate-free survivor set $C = \{i \in \mathcal{I} : \neg(U_i < g)\}$ evaluated under $\operatorname{ref\_score}$.
+\begin{enumerate}[leftmargin=1.6em,itemsep=1pt]
+  \item \textbf{Top-1 Exact Leader ($K{=}1$):} Let $T_0 = \max_{i \in \mathcal{I}} L_i$, let $j = \arg\max_{i \in \mathcal{I}} m_i$ (lowest-index tie-break) be the proxy midpoint leader evaluated exactly to obtain $s_j$, and set $g = T \coloneqq \max(T_0, s_j)$. Then $T \le s^\star \coloneqq \max_i s_i$, every global maximizer $i^\star \in \arg\max_i s_i$ belongs to $C$, and $C \subseteq C_0 \coloneqq \{i : U_i \ge T_0\}$ on every input. Under equal real radii $R_i = R \ge 0$ with signed seed error $e_j = m_j - s_j \in [-R, R]$, row $i$ is eliminated iff $m_j - m_i > R + e_j$ (vs.\ $m_j - m_i > 2R$ under $T_0$).
+  \item \textbf{Top-$K$ Quorum Commit ($1 \le K \le N$):} For any cutoff $g$ (seeded by $K$ \emph{distinct} exact candidates or proposed optimistically from a pilot), if exact evaluation on the duplicate-free survivor buffer $C$ yields at least $K$ distinct items with $s_i \ge g$ and no survivor-buffer overflow occurs, then the exact global top-$K$ set under $\succ$ is contained in $C$; every omitted item $u \notin C$ satisfies $s_u \le U_u < g \le s_{(K)}$. Otherwise, deterministic refinement (either full exact fallback or regional recovery over all regions with discarded-bound maximum $\mathrm{rem\_max}[r] \ge \tau$) restores exactness.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (1), since $N \ge 1$, $L_i \le s_i \le s^\star$ for all $i$ and $s_j \le s^\star$, hence $T \le s^\star$. Any tied maximizer $i^\star$ satisfies $U_{i^\star} \ge s^\star \ge T$, so $i^\star \in C$. Dominance $T \ge T_0$ implies $C \subseteq C_0$. Under equal radii $R \ge 0$, $T_0 = m_j - R \le s_j \implies T = s_j$, so $m_i + R < m_j - e_j \iff m_j - m_i > R + e_j$. For (2), because $C$ is duplicate-free, $|\{i \in C : s_i \ge g\}| \ge K$ guarantees $s_{(K)} \ge g$. Every omitted item $u \notin C$ obeys $s_u \le U_u < g \le s_{(K)}$, so $u$ is strictly dominated by at least $K$ items in $C$ under $\succ$, preserving all ties at $s_{(K)}$. Under regional recovery with $\tau$ equal to the $K$-th largest exact score among $C \cup \{\text{pilot}\}$, any unvisited region $r$ satisfies $\max_{u \in r \setminus C} U_u = \mathrm{rem\_max}[r] < \tau \le s_{(K)}$, so no omitted item in $r$ can enter the global top-$K$.
+\end{proof}
+
+\noindent\textit{Formal-Verification Boundary:} Part~(1) is machine-checked over $\mathbb{Z}$ in \texttt{ExactLeader.lean} and Part~(2) with full exact fallback is machine-checked over $\mathbb{N}$ in \texttt{PilotQuorum.lean} (requiring \texttt{emitted.Nodup}); real arithmetic $\mathbb{R}$, nonfinite retention, $-0.0 = +0.0$ canonicalization, and regional recovery ($\mathrm{rem\_max}[r]$) are proved analytically above and lie outside the discrete Lean modules. Correctness depends \emph{only} on pointwise enclosure $U_i \ge s_i$, duplicate-free $C$, and quorum verification, never on how $g$ was proposed.
+
+\subsection{Representation Geometry and the Polynomial Arbitrary-\texorpdfstring{$H$}{H} Affine Majorant}
+\label{sec:geometry}
+
+Four geometric constructions govern how tightly $U_i - s_i$ shrinks without adding excessive proxy bytes:
+\begin{enumerate}[leftmargin=1.6em,itemsep=1pt]
+  \item \textbf{Contiguous Bit-Planes \& XOR Folds:} Splitting signed INT8 bytes $q \in \{-128,\dots,127\}$ bijectively via $q + 128 = 16h + l$ ($h,l \in \{0,\dots,15\}$) yields centered proxy $16h - 120.5$ with $|l - 7.5| \le 7.5$ at \textbf{0.00\% extra weight-plane bytes} (with per-row scale/bias metadata and one-time repacking; analogously $3{+}5$ on GPUs). For $B$-bit binary fingerprints, XOR-folding into contiguous 16/32/64\,B planes yields exact integer popcount bounds $D_{\max}$~\cite{baldi2008xor}.
+  \item \textbf{Global and Per-Centroid Double Mean-Centering (DMC):} Neural embeddings cluster in an anisotropic cone ($\|\mu\|_2 \approx 0.75$ on 1M MS MARCO). Decomposing $p_i^\top q = (p_i - c)^\top (q - c) + p_i^\top c + (q^\top c - \|c\|_2^2)$ around the corpus mean $\mu$ or local k-means centroid $c_j$ (building on residual centroid quantization~\cite{jegou2011pq,gao2024rabitq}) shrinks mean INT8 row scales by $3.55\times$ (Global DMC) and $4.10\times$ (Per-Centroid IVF-1024), cutting Stage-2 replays by $4.7\times$ on flat embeddings and \textbf{1.80--3.19$\times$} inside IVF lists across $k \in \{10, 40\}$ ($1.94\text{--}3.19\times$ at $k{=}10$).
+  \item \textbf{Outlier-Channel Peeling ($\text{Peel-}k$):} Retaining low nibbles explicitly on $k$ calibration-selected high-variance channels $\mathcal{P}$ eliminates heavy-tailed activation errors while charging binary32 cancellation proportional to full $\|x\|_2$.
+  \item \textbf{Joint-Head ReLU Sums and Arbitrary-\texorpdfstring{$H$}{H} Affine Majorants:} In multi-head learned sparse-attention indexers, $F(k) = \sum_{h=1}^H \relu{q_h^\top k}$ shares one key vector $k = \hat{k} + \Delta k$ ($\|\Delta k\|_2 \le r$) and query residual $q_h = \hat{q}_h + E_h$ ($\|\hat{k}\|_2 \le b$). Because $\sum_h \relu{y_h} = \max_{S \subseteq [H]} \sum_{h \in S} y_h$, the exact worst-case shared-key sensitivity is the zonotope support radius~\cite{rockafellar1970convex}
+  \begin{equation}
+    A(q) \;\coloneqq\; \sup_{\|u\|_2 \le 1} \sum_{h=1}^H \relu{q_h^\top u} \;=\; \max_{S \subseteq [H]} \Bigl\|\sum_{h \in S} q_h\Bigr\|_2 \;\le\; E_{\mathrm{DoSA}}(q) \;\le\; L_{\mathrm{pG}}(q) \;\le\; \sum_{h=1}^H \|q_h\|_2 \,,
+    \label{eq:zonotope}
+  \end{equation}
+  where $E_{\mathrm{DoSA}}(q) \coloneqq \frac{1}{2}\bigl(\|\sum_h q_h\|_2 + (\sum_{h,\ell} |q_h^\top q_\ell|)^{1/2}\bigr)$ is DoSA's Gram bound~\cite[Eq.~7]{meng2026dosa} and $L_{\mathrm{pG}}(q) \coloneqq \bigl(\sum_h (\|q_h\|_2^2 + \sum_{\ell \neq h} \relu{q_h^\top q_\ell})\bigr)^{1/2}$ is the separated positive-Gram norm. On the unnormalized odd-cycle vectors $u_1 = (1,-1,0)$, $u_2 = (0,1,-1)$, $u_3 = (-1,0,1)$ (where $\sum u_h = 0$ and $u_h^\top u_\ell = -1$ for $h \neq \ell$), strict frustration separates all four quantities: $A = \sqrt{2} < E_{\mathrm{DoSA}} = \sqrt{3} < L_{\mathrm{pG}} = \sqrt{6} < \sum \|u_h\| = 3\sqrt{2}$ (unit-normalized: $1 < \sqrt{3/2} < \sqrt{3} < 3$).
+\end{enumerate}
+
+\paragraph{Counterexample: Additive Joint Bounding Fails for General Monotone $g$.}
+While per-head interval bounds compose with any coordinatewise non-decreasing $g$, a key-independent additive bound $g(C) + A_g r$ does \emph{not} exist for general monotone $g$: take $H{=}2$, $d{=}1$, $g(x) = \relu{x_1}\relu{x_2}$, $q_1{=}q_2{=}1$, $\hat{k} > 0$, $r{=}1$, and $k = \hat{k} + 1$. Then $C = (\hat{k}, \hat{k})$, $g(C) = \hat{k}^2$, and exact $F(k) = (\hat{k}+1)^2$, so $F(k) - g(C) = 2\hat{k} + 1 \to \infty$ as $\hat{k} \to \infty$; hence no finite key-independent $A_g$ exists (even at $\hat{k}{=}1$, $F=4 > 1 + 2 = 3$). For a key-independent additive bound $g(Q(\hat{k}+\Delta k)) \le g(C) + A_g r$ to hold across all $\hat{k} \in \mathbb{R}^d$, $\|\Delta k\|_2 \le r$, and one-sided upper bounds $C \ge Q\hat{k}$, it is sufficient---and necessary when $Q$ has full row rank---that $g$ be coordinatewise non-decreasing and globally Lipschitz.
+
+\paragraph{Generalizing Beyond Small $H$ Without $2^H$ Enumeration.}
+Computing $A(q)$ exactly is NP-hard in general $H$~\cite{gritzmann1993zonotope}, and evaluating the exact coupled bound $U_{\mathrm{coupled}}(k) = \max_{S \subseteq [H]} \bigl(\sum_{h \in S} C_h + r\|\sum_{h \in S} q_h\|_2 + b\|\sum_{h \in S} E_h\|_2\bigr)$ costs $O(2^H)$ per key, while the separated positive-Gram bound $U_{\mathrm{pG}}(k) \coloneqq \sum_h \relu{C_h} + r L_{\mathrm{pG}}(q) + b L_{\mathrm{pG}}(E)$ (applying our two-term query-residual extension $b L_{\mathrm{pG}}(E)$ alongside $r L_{\mathrm{pG}}(q)$) leaks the full residual onto completely inactive keys ($C_h \ll 0$). We resolve both barriers simultaneously via a four-line tangent majorant in exact real arithmetic (with floating-point rounding allowances added separately per Table~\ref{tab:contracts}).
+
+\begin{theorem}[Polynomial $O(H)$ Gram Affine Majorant for Arbitrary $H$]
+\label{thm:affine-majorant}
+Let $X \in \mathbb{R}^{H \times D}$ have rows $q_1, \dots, q_H$, Gram matrix $G = X X^\top$, positive row sums $d_h \coloneqq G_{hh} + \sum_{\ell \neq h} \relu{G_{h\ell}}$, and $L_{\mathrm{pG}} \coloneqq \sqrt{\sum_{h=1}^H d_h}$. If $L_{\mathrm{pG}} > 0$, define $a_0 \coloneqq L_{\mathrm{pG}}/2$ and $a_h \coloneqq d_h / (2 L_{\mathrm{pG}})$ (zero if $L_{\mathrm{pG}}{=}0$), and analogously $(b_0, b_1, \dots, b_H)$ for query residuals $E_1, \dots, E_H$. Then for every subset indicator $s \in \{0,1\}^H$ and every key with $C_h \ge \hat{q}_h^\top \hat{k}$, $r \ge \|k - \hat{k}\|_2$, and $b \ge \|\hat{k}\|_2$:
+\begin{equation}
+  \norm{s^\top X}_2 \;\le\; a_0 + \sum_{h=1}^H a_h s_h \;\le\; L_{\mathrm{pG}} \,,
+  \qquad
+  F(k) \;\le\; U_{\mathrm{coupled}}(k) \;\le\; U_{\mathrm{affine}}^{(\mathrm{Gram})}(k) \;\le\; U_{\mathrm{pG}}(k) \,,
+  \label{eq:affine-majorant}
+\end{equation}
+where $U_{\mathrm{affine}}^{(\mathrm{Gram})}(k) \coloneqq r a_0 + b b_0 + \sum_{h=1}^H \relu{C_h + r a_h + b b_h}$ requires $O(H^2 D)$ precomputation once per query, $O(H)$ operations per key, zero $2^H$ enumeration, and no submodularity assumption. Strict improvement $U_{\mathrm{affine}}^{(\mathrm{Gram})}(k) < U_{\mathrm{pG}}(k)$ holds iff there exists $h \in [H]$ with $C_h < 0$ and $r a_h + b b_h > 0$. Moreover, $U_{\mathrm{affine}}^{(\mathrm{Gram})}$ is generally unordered against separated DoSA Eq.~(7) ($U_{\mathrm{DoSA}}$) and separated exact-$A$ ($U_{\mathrm{J2p}}$), so $\min\bigl(U_{\mathrm{affine}}^{(\mathrm{Gram})}, U_{\mathrm{DoSA}}, U_{\mathrm{J2p}}\bigr)$ is a valid pointwise upper bound.
+\end{theorem}
+
+\begin{proof}
+For any $s \in \{0,1\}^H$, dropping negative cross-terms and using $s_h s_\ell \le s_h$ gives $\|s^\top X\|_2^2 = \sum_{h,\ell} G_{h\ell} s_h s_\ell \le \sum_h d_h s_h \eqqcolon Z$ (machine-checked over $\mathbb{Z}$ as \texttt{quad\_le\_modular} in \texttt{GramAffine.lean}). By AM--GM $(\sqrt{Z} - L_{\mathrm{pG}})^2 \ge 0$, $\sqrt{Z} \le L_{\mathrm{pG}}/2 + Z/(2 L_{\mathrm{pG}}) = a_0 + \sum_h a_h s_h \le L_{\mathrm{pG}}$. Applying the same inequality to $E$ and substituting into $U_{\mathrm{coupled}}(k)$ (combinatorial core machine-checked as \texttt{coupled\_le\_affine}) yields
+\[
+  U_{\mathrm{coupled}}(k)
+  \;\le\; \max_{s \in \{0,1\}^H} \Bigl(r a_0 + b b_0 + \sum_{h=1}^H s_h (C_h + r a_h + b b_h)\Bigr)
+  \;=\; r a_0 + b b_0 + \sum_{h=1}^H \relu{C_h + r a_h + b b_h} \,.
+\]
+Finally, for $y_h = r a_h + b b_h \ge 0$, $\relu{C_h + y_h} \le \relu{C_h} + y_h$ with strict inequality iff $C_h < 0$ and $y_h > 0$; summing over $h$ with $a_0 + \sum_h a_h = L_{\mathrm{pG}}$ and $b_0 + \sum_h b_h = L_{\mathrm{pG}}^{(E)}$ yields $U_{\mathrm{affine}}^{(\mathrm{Gram})}(k) \le U_{\mathrm{pG}}(k)$.
+\end{proof}
+
+\begin{remark}[Blockwise Hybrid Extension and Synthetic High-$H$ Verification]
+Partitioning $[H]$ into $M = H/k$ disjoint blocks $B_1, \dots, B_M$ of size $k$ and charging external positive Gram entries $e_h \coloneqq \sum_{\ell \notin B_m} \relu{G_{h\ell}}$ inside each block yields $\|s^\top X\|_2^2 \le \sum_{m=1}^M \bigl(\|s_{B_m}^\top X_{B_m}\|_2^2 + \sum_{h \in B_m} s_h e_h\bigr) \eqqcolon \sum_m Z_m(s_{B_m})$. Applying AM--GM with $L_B \coloneqq (\sum_m \max_{u \in \{0,1\}^k} Z_m(u))^{1/2}$ produces the block-separable majorant
+\[
+  U_{\mathrm{block-}k}^{(\mathrm{Gram})}(k) \;=\; r\,\frac{L_B}{2} + b\,\frac{L_B^{(E)}}{2} + \sum_{m=1}^M \max_{u \in \{0,1\}^k} \Bigl(\sum_{h \in B_m} u_h C_h + r\,\frac{Z_m(u)}{2 L_B} + b\,\frac{Z_m^{(E)}(u)}{2 L_B^{(E)}}\Bigr) \,,
+\]
+with $O(H^2 D + H k 2^k)$ per-query precomputation and $O((H/k)2^k)$ per-key work ($O(H)$ for fixed small $k$, e.g., $k{=}4$), capturing intra-block head cancellation. In \texttt{repro/verify\_all.py} across $H \in \{4, 8, 32, 64\}$ with $b > 0$ (Gaussian synthetic queries), Theorem~\ref{thm:affine-majorant} records zero violations and cuts mean excess slack vs.\ $U_{\mathrm{pG}}$ by \textbf{21.9--22.8\%} ($H{=}4$: 21.9\%, $H{=}8$: 22.2\%, $H{=}32$: 22.8\%, $H{=}64$: 22.7\%). In our independent synthetic $H \in \{8, 16, 32, 64\}$ audit (\nolinkurl{real_trace_bounds_audit_r2.json}), $U_{\mathrm{affine}}^{(\mathrm{Gram})}$ cuts survivors by \textbf{34--37\%} vs.\ separated DoSA Eq.~(7) on random-direction heads, whereas on paired/anticorrelated heads singleton loses and blocks roughly tie Eq.~(7) ($H{=}64$: $12{,}393$ vs.\ $12{,}318$). No real $H \ge 16$ traces were evaluated; real $H{=}4$ trace behavior is audited in Section~\ref{sec:prospective}.
+\end{remark}
+
+\subsection{The Five-Condition Predictive Operating Law}
+\label{sec:five-laws}
+
+Let exact baseline evaluation read $E$ bytes/row and execute $c_e$ ops/row on a single memory tier of sustained bandwidth $\mathrm{BW}$ and compute throughput $F_e$. Let a certified screen read $P$ proxy bytes/row in Stage~1 ($c_s$ ops/row at throughput $F_s$), rescore unconditional mean survivor fraction $s$ at $E_g = \lceil E/G \rceil G$ gather-aligned bytes/row (bandwidth $\mathrm{BW}_{\mathrm{rand}}$), evaluate $m$ pilot/leader rows, and incur full-fallback probability $\rho$. We sharply separate \textbf{unconditional mathematical bounds} (Part~A), \textbf{model-dependent analytical approximations} (Part~B), and \textbf{empirical operating regularities} (Part~C).
+
+\begin{lawbox}{Predictive Law (Five-Condition Operating Envelope for Exact Screening)}
+
+\small
+\textbf{Part A --- Unconditional Mathematical Bounds (Hardware- and Data-Independent):}
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Law 1 (Proxy-Byte Roofline Ceiling):} On a single cold memory tier where the baseline saturates $\mathrm{BW}$ ($\mathrm{BW}_{\mathrm{screen}} \le \mathrm{BW} \le \mathrm{BW}_{\mathrm{base}}$) with hidden compute,
+  \begin{equation}
+    S_{\mathrm{cold}} \;\le\; S_{\max}^{\mathrm{BW}} \;\coloneqq\; \frac{E}{P + s\,E_g + (m/N)E + \rho E} \;\le\; \frac{E}{P} \,.
+    \label{eq:byte-ceiling}
+  \end{equation}
+  (Here $s$ is the unconditional mean fraction of rows actually rescored in Stage~2, avoiding double-counting with Stage-1 overflow fallbacks.) For a $J$-stage cascade with plane widths $P_1, \dots, P_J$ and stage survival rates $s_1, \dots, s_J$, $S_{\mathrm{cold}} \le E / (P_1 + \sum_{j=2}^J s_{j-1} P_j + s_J E_g + (m/N)E + \rho E)$. Any cold saturating baseline with $E \le P$ obeys $S_{\max}^{\mathrm{BW}} \le 1$ (strictly $< 1$ whenever $s + m/N + \rho > 0$).
+  \item \textbf{Law 2 (Compute-Bound and Amdahl Ceilings):} In the compute-bound regime, $S \le \gamma_{\mathrm{comp}} / (1 + (s+\rho)\gamma_{\mathrm{comp}})$ with $\gamma_{\mathrm{comp}} = (c_e/F_e)/(c_s/F_s)$. For an application where the screened operator accounts for fraction $w \in [0, 1]$ of wall time, end-to-end speedup satisfies $S_{\mathrm{e2e}} \le \bigl((1-w) + w/S_{\max}\bigr)^{-1}$ (strictly $< 1/(1-w)$ whenever $0 < w < 1$ and $S_{\max} < \infty$).
+  \item \textbf{Law 3 (Deterministic Survivor and SIMT Warp Sandwiches):} Define the complementary empirical score CDF $\bar{F}_s(t) \coloneqq \frac{1}{N}|\{i \in \mathcal{I} : s_i \ge t\}|$, cutoff slack $\delta_g \coloneqq s_{(K)} - g$, and worst-case upper enclosure slack $\varepsilon_{\max}^{+} \coloneqq \max_{i \in \mathcal{I}} (U_i - s_i)$ (bounded by $2\max_i R_i$ for symmetric intervals). Then survivors $s = |C|/N$ and $W$-lane warp activation $p_{\mathrm{warp}}$ satisfy the exact deterministic sandwiches
+  \begin{equation}
+    \bar{F}_s(g) \;\le\; s \;\le\; \bar{F}_s\bigl(s_{(K)} - \varepsilon_{\max}^{+} - \delta_g\bigr) \,,
+    \qquad
+    s \;\le\; p_{\mathrm{warp}} \;\le\; \min(1,\, W s) \,.
+    \label{eq:tail-sandwich}
+  \end{equation}
+  For summed exponential objectives $\sum_i e^{s_i}$ (dense softmax), upper bounds $U_i = s_i + \varepsilon_i$ amplify skipped-mass bounds multiplicatively by $e^{\varepsilon_i}$, breaking linear tail separation.
+  \item \textbf{Law 4 (Structural-Index Dominance):} Against an exact index (AABB tree, inverted posting lists) touching fraction $\phi_I$ of rows at $E_I$ bytes/row and bandwidth $\mathrm{BW}_I$ with traversal overhead $T_{\mathrm{trav}}$, a flat cold-DRAM screen cannot win when $P/E + s \ge \phi_I (E_I / E)(\mathrm{BW}/\mathrm{BW}_I) + T_{\mathrm{trav}}/(NE/\mathrm{BW})$.
+  \item \textbf{Law 5 (Pinned Arithmetic Contract \& MXFP4 Exact-Accumulation Case Study):} Exactness holds only relative to a pinned reference contract (dtype, rounding mode, reduction order, non-FTZ subnormals, canonical $-0.0 = +0.0$, and tie rule). As a formal accumulation case study extending CertiSum~\cite{rhyner2026certisum}: for $K \ge 1$ block-scaled $\text{E2M1} \times \text{E2M1}$ products with non-NaN E8M0 \emph{product} scales $2^{e_b} = 2^{e_b^{(w)} + e_b^{(x)}}$ spanning $\Delta e = e_{\max} - e_{\min}$, every product is an integer multiple of quantum $q = 2^{e_{\min}-2}$ bounded by $144 \cdot 2^{e_b - e_{\min}} q$. Provided $e_{\min} \in [-147, 105]$ (non-FTZ binary32; $[-124, 105]$ under FTZ---note E8M0 product scales span $[-254, +254]$), $\sum_{i=1}^K |t_i| \le 2^{24} q$, and $-0.0$ is canonicalized to $+0.0$ (preventing left-to-right $+0.0$ vs.\ pairwise-tree $-0.0$ bit divergence on all-$-0.0$ leaves), every partial sum in \emph{every} addition order is exact with zero rounding error. Worst-case certification requires $144 K 2^{\Delta e} \le 2^{24}$ ($\Delta e \le 6$ at $K{=}1024$; $\Delta e \le 9$ at $K{=}128$); uncertified rows refine by exponent-span partitioning and error-free recombination~\cite{rhyner2026certisum}.
+\end{enumerate}
+
+\textbf{Part B --- Model-Dependent Analytical Approximations:}
+(A1) \emph{Serialized Batch Crossover $B^\star$:} For $B$ queries sharing a cold table ($E > P$) below the baseline compute ridge $B < (E/\mathrm{BW})/(c_e/F_e)$ when Stage-1 memory and compute serialize, screening loses once $B \ge B^\star$, where
+\begin{equation}
+  B^\star \;\approx\; \frac{(E - P)/\mathrm{BW}}{c_s / F_s + s\,E_g / \mathrm{BW}_{\mathrm{rand}}} \,.
+  \label{eq:batch-crossover}
+\end{equation}
+(A2) \emph{Small-Slack vs.\ Integral Tail Law:} For small mean slack $\varepsilon \ll g$ and local score density $\tilde{f}(g)$, $s \approx K/N + \tilde{f}(g)\varepsilon$; when $\varepsilon / g \gtrsim 0.5$, linearization breaks down and a $1/32$ pilot empirical integral must be used (validated in Section~\ref{sec:prospective}).
+(A3) \emph{I.i.d.\ Warp Reference:} Under independent draws, $p_{\mathrm{warp}}^{\mathrm{iid}} = 1 - (1-s)^W$ (spatial locality typically lowers $p_{\mathrm{warp}}$ below $p_{\mathrm{warp}}^{\mathrm{iid}}$ on real traces, whereas negative correlation can push it to $\min(1, Ws)$).
+
+\textbf{Part C --- Empirical Operating Regularity (Not a Theorem):} Across our archive, certified screening achieves reliable $\ge 1.5\times$ exact isolated-kernel speedups iff all five conditions hold simultaneously: (C1) linear/threshold objective with $P \ll E$; (C2) bandwidth-bound small batch $B < B^\star$ and amortized index reuse $Q_{\mathrm{reuse}} \gg 1$; (C3) sharp upper tail ($\bar{\varepsilon} \ll$ cutoff-to-bulk gap, low $p_{\mathrm{warp}}$ or CTA compaction); (C4) no tighter structural index ($\phi_I E_I/E > P/E + s$, or screening inside index leaves); and (C5) hardware-aligned SIMD/SIMT coarse plane ($c_s/F_s < P/\mathrm{BW}$) satisfying a verified Law~5 arithmetic contract.
+\end{lawbox}
+
+% ============================================================================
+\section{Formal Verification, Exactness Contracts, and Failure Witnesses}
+\label{sec:contracts}
+
+A central lesson of our archive is that ``exact'' is meaningless without specifying the exact reference contract, rounding semantics, and compiler invariants---and that formal verification of an abstract selection lemma does \emph{not} catch implementation bugs outside its modeled boundary. Table~\ref{tab:contracts} defines the exactness contract for every domain in this study.
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Per-Domain Exactness Contracts and Formal-Verification Boundaries.} Machine-checked Lean~4 proofs cover discrete algebraic and commit-rule invariants only; floating-point directed rounding, compiler flags, and packing code require separate empirical/analytical verification.}
+\label{tab:contracts}
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{1.95cm}>{\raggedright\arraybackslash}p{2.35cm}>{\raggedright\arraybackslash}p{2.25cm}>{\raggedright\arraybackslash}p{3.05cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Domain} & \textbf{Reference Contract} & \textbf{Compiler / Rounding} & \textbf{Lean~4 Scope (0 \texttt{sorry})} & \textbf{Disclosed Caveats / Failures} \\
+\midrule
+Tanimoto (ChEMBL / PubChem) & Exact integer rational $(a, b)$, ID tie-break & Integer popcount (\texttt{cnt} / \texttt{vpshufb} / \texttt{VPOPCNTDQ}) & None (exact integer algebra) & Empty \& densest $k{=}100$ queries screen slower than BitBound (keep fallback) \\
+\rowcolor{RowShade}
+GPU 4-Bit LM Head & Fixed FP32 warp-tree dot, canonical $\succ$ & \texttt{-ftz=false --fmad=true}; FP64 norms + $\nextup$ & \texttt{ExactLeader.lean}: Thms~1--3 (\texttt{Peel-k}, \texttt{DP4A}, $4{+}4$ split) & v1.0.0 optional signed \texttt{Q4\_0} tie bug ($496{+}496$ viol.; fixed in \texttt{v1.0.1}, default encoder used for reported real-state timings is byte-identical); FP32 order flips vs.\ scalar FMA \\
+Grammar-Constrained & Exact bitmask-filtered FP32 / $\text{Q8\_0}$ argmax & Direct bitmask check (not byte validator) & \texttt{ExactLeader.lean}: Thm~4 masked argmax \& end-to-end theorems & \texttt{llguidance} \texttt{validate\_tokens} leaked on $40/2691$ steps; must check bitmask directly \\
+\rowcolor{RowShade}
+1M Vector / DMC INT8 & Exact DMC INT8 dot + cached FP32 bias & \texttt{-ffp-contract=off} (0 FMAs); GPU \texttt{\_\_fmul\_ru} & None (directed FP32 / integer bounds) & Exact vs.\ DMC INT8, not FP32 cosine (0.993--0.995 R@10); IVF is selected-list exact only \\
+256K QSA Decode & Canonical FP32 butterfly top-512, ID tie & Upward FP32 allowance $2^{-16}T(b{+}r)+2^{-88}$ & \texttt{PilotQuorum.lean} (6 audited thms over $\mathbb{N}$/\texttt{BitVec 32}) \& \texttt{GramAffine.lean} & Raw production \texttt{b12x} (FlashInfer native selector) differs on 12 $\le 2$-ULP pairs; FP envelope is hand proof \\
+\rowcolor{RowShade}
+MXFP4 Exactness (Sim.) & IEEE-754 binary32 RNE accumulation ($-0.0{=}+0.0$) & Non-FTZ \texttt{mul.rn.f16x2} for E2M1 unpack & \texttt{CertifyOrRefine.lean} (abstract \texttt{rnd}) \& \texttt{E2M1Dequant.lean} (custom bias-8 LUT) & CPU binary32 simulation \emph{only}; zero Blackwell tensor-core hardware exactness claim \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Machine-Checked Lean~4 Verification (Five Modules, Zero \texttt{sorry}, Zero Custom Axioms).}
+The companion archive bundles five self-contained pure-core Lean~4 modules (no Mathlib, zero \texttt{sorry}, zero \texttt{native\_decide}) with unified compiler and \texttt{\#print axioms} logs (\nolinkurl{repro/lean/lean_verify_all.log} and \nolinkurl{exact_leader_verify.log}):
+(i)~\texttt{CertifyOrRefine.lean}, certifying Law~5's \texttt{fl\_exact} and \nolinkurl{binary32_order_independent} under \texttt{[propext]} alone, plus \texttt{e2m1\_prod\_bound}, \texttt{budget\_K1024}, and \texttt{budget\_K128} using \emph{zero axioms}---explicitly modeling rounding via an abstract \texttt{rnd : Int -> Int} assumed via hypothesis to be the identity on $[-2^{24}, 2^{24}]$ (IEEE-754 binary32 range $e_{\min} \in [-147, 105]$ and non-overflow are stated premises, not proved inside Lean);
+(ii)~\texttt{ExactLeader.lean} (41 theorems over $\mathbb{Z}$), certifying greedy threshold dominance, equal-radius margin ($R \ge 0$), $4{+}4$ bit-plane identities, \texttt{Peel-k} tightening (\texttt{theorem3b\_*}), \texttt{DP4A} enclosures (\texttt{theorem3c\_*}), and masked grammar-constrained argmax (\texttt{theorem4\_*});
+(iii)~\texttt{GramAffine.lean}, certifying the exact integer combinatorial core (\texttt{quad\_le\_modular}, \texttt{coupled\_le\_affine}) of Theorem~\ref{thm:affine-majorant} (while the scalar AM--GM $\sqrt{\cdot}$ step is the hand proof above);
+(iv)~\texttt{PilotQuorum.lean} (6 audited theorems over $\mathbb{N}$ and \texttt{BitVec 32}), proving \nolinkurl{pilotQuorum_end_to_end_exact} (with full fallback and \texttt{emitted.Nodup}), recursive prefix-count warp compaction injectivity, and forward binary32 \nolinkurl{radix_key_strictly_monotone}; and
+(v)~\texttt{E2M1Dequant.lean} (6 theorems), exhaustively verifying branchless 5-op E2M1 unpacking across all 16 nibbles, 256 bytes, 65,536 byte pairs, a custom 7-bit bias-8 \texttt{UE4M3} LUT ($\max{=}224$, explicitly distinct from official OCP bias-7 FP8 E4M3 $\max{=}448$ and MXFP4 E8M0), and \nolinkurl{ftz_corrupts_e2m1_subnormals}, formally proving that flushing FP16 subnormals to zero (\texttt{mul.ftz.f16x2}) silently corrupts $\pm 0.5 \to \pm 0.0$.
+
+\paragraph{Three Constructive Numerical and Implementation Failure Witnesses.}
+To guard against overclaiming ``universal bit-exactness,'' we verify three constructive failure modes (all replayed in \texttt{repro/verify\_all.py}):
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{Encoder Signed-Scale Tie Defect (LM Head v1.0.0):} In v1.0.0 of the 4-bit LM-head library, an optional signed-scale \texttt{Q4\_0} encoder could choose opposite-sign scales during residual estimation versus weight packing when maximal-magnitude entries tied with opposite signs. On rows starting with $(1,-1)$ and $(0,-0.5)$ and input $(0,-1)$, both FP32 and DP4A screening on GB10 discarded true winner row~0 (score $1.0$) and returned row~1 (score $0.5$) with zero fallback ($496$ lower and $496$ upper violations per $31{,}744$ tie-matrix checks; \nolinkurl{v100_tie_bug_and_v101_regression_summary.json}). Excluding the two affected historical signed-scale audits ($229{,}569{,}536$ checks) leaves \textbf{12 retained v1.0.0 audits with $631{,}316{,}224$ row--query checks and $0/0/0$ violations/fallbacks} (vs.\ the stale 14-file $860{,}885{,}760$ sum in legacy scripts). Enforcing a consistent first-index maximal-magnitude scale passed all $524{,}288$ synthetic fixture checks per device ($4\times 131{,}072$, $V{=}4096, D{=}256$) and $78/78$ regression cases (including $8/8$ signed ties) on \emph{both} NVIDIA GB10 (\texttt{sm\_121}, \texttt{nvcc 13.0}) and RTX~5070~Ti (\texttt{sm\_120}, \texttt{nvcc 13.2}, following a disclosed prior \texttt{rc127} environment error) with bit-identical minimum lower/upper slacks. The original Dec-13 state array was not retained; results were independently re-measured on a fresh, archived 128-state capture under \texttt{v1.0.1} (see release): on the official $248{,}320{\times}2{,}048$ Qwen4 BF16 head, \texttt{v1.0.1} passed $78/78$ Gate~B, $0/17{,}424$ ordered top-$K$ mismatches, and $0/254{,}279{,}680$ lower/upper bound violations across both encoders, yielding all-128 summed dense-to-screened ratios of $2.83\times$ (\texttt{ABSMAX\_DIV7}, $2.97\times$ median ratio, $2/128$ fallbacks) and $2.81\times$ (fixed \texttt{GGML\_Q4\_0}, $2.88\times$ median ratio, $1/128$ fallbacks) at $M{=}K{=}1$ DP4A, and $1.96\times$ ($40/128$ fallbacks) versus $3.23\times$ ($14/128$ fallbacks) summed total-time ratios at $M{=}1, K{=}10$ DP4A (vs.\ $4.47\times$ and $4.88\times$ median ratios). Moreover, the default \texttt{ABSMAX\_DIV7} encoder used for the historical $2.89\text{--}2.92\times$ real-state timings produces byte-identical packed planes and forward kernels between v1.0.0 and \texttt{v1.0.1}.
+  \item \textbf{FP32 Accumulation-Order Transfer Flips (Zero Casting, Zero Bugs):} Even with identical BF16 weights, FP32 activations, IEEE-754 RNE FMA, and identical tie rules, changing only the FP32 reduction tree flips winners. Let $V{=}2$, $D{=}32$, $x{=}\mathbf{1}$, nonzero entries only at columns $(0,8,16)$, $e{=}2^{-24}$ (\texttt{0x33800000}), $h{=}2^{-25}$ (\texttt{0x33000000}), and row~1 equal to $(h,0,0)$. In a 32-lane CUDA warp butterfly (shuffle offsets $16, 8, 4, 2, 1$), lane~0 combines column~0 with column~16 before column~8, yielding $(a{+}c){+}b$, whereas scalar left-to-right accumulation computes $(a{+}b){+}c$. Table~\ref{tab:witnesses}(left) exhibits \textbf{two strict-score winner flips} (rows 1--2, $e > h > 0$) and \textbf{two tie-break winner flips} (rows 3--4, exact tie $(h, h)$ broken by lowest ID $0 < 1$ vs.\ strict loss $(0, h)$). Similarly, on x86 AVX2 embeddings, GCC~15 emits 42 FMAs unless \texttt{-ffp-contract=off} is enforced.
+  \item \textbf{Exact-Mantissa MXFP4 Exponent-Span Boundary ($\Delta e{=}6$ vs.\ $7$) and Real-Weight $K{=}896$ Census (Binary32 Simulation):} Construct the witness vector of length $K{=}1024$ as $1024 - B$ high-scale terms equal to $6 \cdot 6 \cdot 2^0 = 36$ followed by $B$ low-scale terms equal to $0.5 \cdot 0.5 \cdot 2^{-\Delta e} = 2^{-\Delta e - 2}$. Table~\ref{tab:witnesses}(right) verifies Law~5 in CPU binary32 simulation: for $\Delta e \le 6$, left-to-right (LR), reversed (REV), tree, and partitioned sums are 0-ULP identical across all $4{,}000$ synthetic rows. At $\Delta e{=}7$, LR vs.\ REV diverges by \textbf{8~ULP} for $B{=}16$ (\texttt{0x470dc000} vs.\ \texttt{0x470dc008}) and \textbf{16~ULP} for standard 32-element MXFP4 blocks (\texttt{0x470b8000} vs.\ \texttt{0x470b8010}), with $784/4{,}000$ rows showing order disagreements. Across \textbf{1,310,720 real Qwen4 Q/K MXFP4 dots} ($K{=}128$, 20 unseen banks), 100.0\% had $\Delta e \in [0, 5]$ (0 disagreements, 0 worst-case rejects). To exercise the boundary on wider real tensors (\nolinkurl{mxfp4_r3_qwen05b_k896_sim.json}), we additionally audited \textbf{204,800 real Qwen2.5-0.5B layer-0 projection dots} at $K{=}896$ (worst-case threshold $\Delta e \le 7$): real exponent spans reached $\Delta e{=}8$ (\texttt{mlp.gate\_proj}, \texttt{mlp.up\_proj}) and $\Delta e{=}9$ (\texttt{self\_attn.q\_proj}), triggering \textbf{52 worst-case rejects} (50 on \texttt{q\_proj}, 1 each on \texttt{gate\_proj}/\texttt{up\_proj}), while \textbf{100.0\% (204,800/204,800)} satisfied the tighter data-dependent certificate $\sum |t_i| \le 2^{24} q$ with 0-ULP order disagreements. We strictly scope this to CPU binary32 simulation: hardware tensor-core MMA accumulators are \emph{not} claimed exact without silicon measurement.
+\end{enumerate}
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Constructive Numerical Witnesses.} \emph{Left:} Two strict-score winner flips (rows 1--2) and two tie-break winner flips (rows 3--4) between FP32 stride-(16,8) warp-butterfly $(a{+}c){+}b$ and scalar left-to-right $(a{+}b){+}c$ accumulation with identical BF16 weights, FP32 inputs, and tie rules ($e{=}2^{-24}$, $h{=}2^{-25}$, row~1 score $h$). \emph{Right:} Binary32 MXFP4 order-invariance witness at $K{=}1024$ ($1024{-}B$ terms of $36$ plus $B$ terms of $2^{-\Delta e - 2}$; CPU simulation only), proving 0~ULP for $\Delta e \le 6$ and 8/16~ULP divergence at $\Delta e{=}7$.}
+\label{tab:witnesses}
+\footnotesize
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Row 0 $(a,b,c)$ & Warp $(a{+}c){+}b$; ID & Scalar $(a{+}b){+}c$; ID \\
+\midrule
+$(1,\; e,\; -1)$ & $(e, h)$; \textbf{0} (strict) & $(0, h)$; \textbf{1} (strict) \\
+$(1,\; -1,\; e)$ & $(0, h)$; \textbf{1} (strict) & $(e, h)$; \textbf{0} (strict) \\
+$(1,\; h,\; -1)$ & $(h, h)$; \textbf{0} (tie)    & $(0, h)$; \textbf{1} (strict) \\
+$(1,\; -1,\; h)$ & $(0, h)$; \textbf{1} (strict) & $(h, h)$; \textbf{0} (tie) \\
+\bottomrule
+\end{tabular}
+\hfill
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+Block $B$ & $\Delta e$ & Cert. & LR Hex & REV Hex & ULP \\
+\midrule
+16 & 6 & Yes & \texttt{0x470dc010} & \texttt{0x470dc010} & \textbf{0} \\
+16 & 7 & No  & \texttt{0x470dc000} & \texttt{0x470dc008} & \textbf{8} \\
+32 & 6 & Yes & \texttt{0x470b8020} & \texttt{0x470b8020} & \textbf{0} \\
+32 & 7 & No  & \texttt{0x470b8000} & \texttt{0x470b8010} & \textbf{16} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ============================================================================
+\section{Cross-Domain Positive Evaluation and Retrospective Validation}
+\label{sec:positive}
+
+Table~\ref{tab:atlas} compiles our complete cross-domain evidence atlas---seven positive workload regimes, six verified negative laws, and the Law~5 MXFP4 binary32 simulation row---strictly labeled by verification tier (\texttt{V2} = independent internal clean-room rebuild, second-host, or separate-harness verification within the same independent research group, not external third-party lab replication; \texttt{V1} = single-harness, desk-reviewed raw-log audit without live re-execution, or peer-reported internal run; \texttt{U1} = pre-registered negative law; \texttt{Sim} = CPU binary32 simulation) and compared against Law~1's cold-DRAM ceiling $S_{\max}^{\mathrm{BW}}$. Figure~\ref{fig:landscape} plots all headline regimes with explicit tier tags alongside the proxy-byte roofline: bandwidth-bound kernels satisfying Laws~1--5 realize 75--94\% of $S_{\max}^{\mathrm{BW}}$, while violating any condition drops performance below parity.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig1_cross_domain_roofline.pdf}
+  \caption{\textbf{Cross-Domain Exact Speedups vs.\ Theoretical Proxy-Byte Roofline.} \emph{(a)} Exact speedups across 8 headline positive measurements (solid navy = \texttt{V2} internal clean-room/second-host reproduction; hatched teal = \texttt{V1} single-harness / desk-reviewed; PubChem plots desk-reviewed 1T $2.90\times$, with $K$ stated on 1M MS MARCO bars) and 6 negative laws / kills (crimson), each against a matched strong baseline. \emph{(b)} Measured silicon speedup plotted against Law~1's cold-DRAM byte ceiling $S_{\mathrm{cold}}$: hardware-aligned bandwidth-bound screens track 75--94\% of the ceiling, whereas dense softmax (exponential mass wall) and batched INT6 QSA (bit-unpack ALU wall despite a 2.08$\times$ byte cut) collapse below $1.0\times$.}
+  \label{fig:landscape}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Complete Cross-Domain Retrospective Evidence Atlas (Measured Silicon vs.\ Five-Law Prediction).} Tiers are strictly separated: \texttt{V2} = independent internal clean-room rebuild, second-host, or separate-harness verification within the same independent research group (not external third-party lab replication); \texttt{V1} = single-harness or desk-reviewed raw-log audit without live re-execution (PubChem 16T* is peer-reported without local re-execution); \texttt{U1} = pre-registered negative law; \texttt{Sim} = CPU binary32 simulation only. Speedups are isolated kernel measurements unless explicitly tagged \emph{E2E}. Estimator note: LM-head reports ratio of medians ($\mathrm{p50}_{\mathrm{base}}/\mathrm{p50}_{\mathrm{ours}}$) plus summed total-time ratio for bimodal $K{=}10$; Tanimoto, Vector, Grammar, and QSA report paired per-query/round median ratios ($\mathrm{median}(t_{\mathrm{base}}/t_{\mathrm{ours}})$). All regimes have sanitized primary receipts in \texttt{repro/receipts/}.}
+\label{tab:atlas}
+\scriptsize
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.60cm}>{\raggedright\arraybackslash}p{1.85cm}>{\raggedright\arraybackslash}p{1.35cm}>{\raggedright\arraybackslash}p{1.35cm}>{\raggedright\arraybackslash}p{1.95cm}>{\centering\arraybackslash}p{0.84cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Workload (Scale, Scope)} & \textbf{Hardware} & \textbf{$E \to P$} & \textbf{Predicted} & \textbf{Measured Exact} & \textbf{Tier} & \textbf{Exactness Audit \& Key Boundary} \\
+\midrule
+\multicolumn{7}{l}{\textit{\textbf{Verified Positive Regimes (All 5 Conditions Satisfied; Isolated Kernels Unless Tagged E2E)}}} \\
+ChEMBL 35 Tanimoto ($2.47\text{M}\times 2048\text{b}$, $k{=}10$) & Cortex-X925 4T / Broadwell 1T & $220\text{B} \to 15\text{B}$ eff. & $\le 14.7\times$ & \textbf{11.48$\times$} / \textbf{10.54$\times$} (4T x86: 7.89$\times$) & \texttt{V2} & 0 / 268K+ diffs; direct \texttt{chemfp 5.2} parity 0/450K (2.18--10.76$\times$) \\
+\rowcolor{RowShade}
+PubChem CACTVS ($114.56\text{M}\times 881\text{b}$, $k{=}10$) & Xeon 8481C (AVX-512) & $112\text{B} \to 32\text{B}$ & $\le 3.50\times$ & \textbf{2.904$\times$} (1T) / 3.264$\times$ (16T*) & \texttt{V1} & 1T desk-reviewed vs 97\%-roof BitBound; *16T peer-reported; prod.\ scope \\
+GPU 4-Bit LM Head ($248\text{K}\times 2048$, $M{=}K{=}1$) & NVIDIA GB10 (\texttt{sm\_121}) & $4096\text{B} \to 1152\text{B}$ & $\le 3.56\times$ & \textbf{2.89--2.92$\times$} matched ref & \texttt{V2} & 631.3M retained / 229.6M excl.; $K{=}10$ total 1.564$\times$ vs med 3.829$\times$ \\
+\rowcolor{RowShade}
+Constrained Greedy (\texttt{llguidance}, vs.\ \texttt{B2}) & GB10 (\texttt{V2}) / RTX~3050 (\texttt{V1}) & BF16$\to$Q4; $\text{Q8\_0}$ $4{+}4$ & Hybrid WIN & \textbf{2.80--3.15$\times$} (GB10) / \textbf{2.81$\times$} (3050) & \texttt{V2}/\texttt{V1} & 0/6,193 CPU, 0/896 GB10; 3050 E2E 1.32$\times$ (BF16) uses emulated $3.2\,\text{ms}$ body \\
+1M MS MARCO RAG ($1\text{M}\times 768\text{d}$, $B{=}1$) & RTX~3050 (\texttt{V1}) / Zen~3 (\texttt{V2}) & $768\text{B} \to 288/384\text{B}$ & $\le 2.67\times$ / $2.00\times$ & GPU $K{=}1$: \textbf{2.411$\times$} / \textbf{1.919$\times$}; CPU $K{=}10$: \textbf{1.94$\times$} & \texttt{V1}/\texttt{V2} & 0/100M GPU viol.; 1\% ACL L3-res.\ 99.43\% R@10 in 0.433\,ms vs HNSW 68.2\% \\
+\rowcolor{RowShade}
+CPU $\text{Q8\_0}$ LM Head ($152\text{K}\times 1024$, $K{=}1$) & Xeon Broadwell (AVX2) & $1088\text{B} \to 544\text{B}$ & $\le 2.00\times$ & \textbf{1.45$\times$} head $\to$ \textbf{1.095$\times$} E2E (128 ctx) & \texttt{V2} & 0/8,740 tokens; quiet-window Amdahl collapse to \textbf{1.00$\times$} at 2,048 ctx \\
+256K Unseen QSA Decode ($Q{=}1$, BF16 ref) & NVIDIA GB10 (\texttt{sm\_121}) & $256\text{B} \to 132\text{B}$ & $\le 1.871\times$ scr / $1.767\times$ e2e & \textbf{1.716--1.752$\times$} (\texttt{split1}); \textbf{+5.72\%} E2E & \texttt{V1} & 0/3.93M \texttt{J2p} IDs (7.86M 2-arm); clean-room FlashTopK 1.27--1.37$\times$; E2E NO-GO \\
+\midrule
+\multicolumn{7}{l}{\textit{\textbf{Verified Negative Laws (Violated Condition Predicts Failure)}}} \\
+Dense Softmax KV (32K, Law~3 / Obj.) & Qwen3 / Qwen4 & $\text{q4\_0}$ / $\text{e5m2}$ & KILL ($\le 1.0\times$) & \textbf{0.0\%} net $\text{q4\_0}$ skip (0.98--1.00$\times$) & \texttt{U1} & 0/208,896 viol.; modeled zero-cost oracle ceiling only 1.18--1.20$\times$ \\
+\rowcolor{RowShade}
+Batched INT6 QSA ($B{=}448$, Law~2/C5) & NVIDIA GB10 (\texttt{sm\_121}) & $256\text{B} \to 102\text{B}$ & KILL ($B \gg B^\star$) & \textbf{0.701$\times$} (256K) / \textbf{0.624$\times$} (512K) & \texttt{V1} & 0/896 diffs; refuted 1.97--2.08$\times$ modeled byte cut via unpack/TC wall \\
+Batch Crossovers (Law~2: $B \ge B^\star$) & 3050 (\texttt{V1}) / 5070~Ti, GB10 (\texttt{V2}) & $4{+}4$ / \texttt{Peel-64} & KILL ($B \ge B^\star$) & \textbf{0.81$\times$} ($B{=}8$ 1M); \textbf{0.91$\times$} ($M{=}8$); \textbf{0.64$\times$} ($M{=}17$) & \texttt{V1}/\texttt{V2} & 1M RAG $B^\star \approx 5\text{--}6$; 5070~Ti 65K loses by $M{=}8$; GB10 P3 at $M{=}17$ \\
+\rowcolor{RowShade}
+Structural Indexes (Law~4: $\phi_I$ small) & Broadwell / Ryzen & 4-bit / 1-bit & KILL / PARK & \textbf{0.25$\times$} flat vs AABB; \textbf{0.78$\times$} vs ScanCount & \texttt{U1} & Motion Match AABB box 1.456$\times$ ($<1.5\times$); MinHash loses 57\% vs ScanCount \\
+768-d Cluster Skip (Law~3 / Tail) & 1M MS MARCO IVF-1024 & Balls / Hulls / 4-Shell & KILL ($\le 1.0\times$) & \textbf{0.00--0.01\%} global cluster skip & \texttt{V1} & 0/240 diffs; intra-cluster residual norm $\approx 0.58$ defeats Level-1 skip \\
+\rowcolor{RowShade}
+QSA 4+4 Bit-Planes (Prospective Law~3) & 20 unseen 256K QSA & $256\text{B} \to 68\text{B}$ & Tail KILL & \textbf{57.5\%} elem / \textbf{97.2\%} warp surv. & \texttt{V1} & 0/10.49M viol.; 4-bit slack = 83--111\% of gap; 1/32 pilot 100\% gate acc. \\
+\midrule
+\multicolumn{7}{l}{\textit{\textbf{Pinned Arithmetic-Contract Case Study (Law 5; CPU Binary32 Simulation Only)}}} \\
+MXFP4 Order Invariance ($K{=}128,896,1024$) & CPU binary32 sim. & $\Delta e \le 6 / 7 / 9$ & 0 ULP if cert. & \textbf{0 ULP} ($\Delta e{\le}6$); \textbf{8/16 ULP} ($\Delta e{=}7$) & \texttt{Sim} & 1.31M Qwen4 ($K{=}128$, $\Delta e{\le}5$) \& 204.8K Qwen2.5 ($K{=}896$, 52 WC rejects, 100\% data-cert.) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Molecular Fingerprint Search (ChEMBL 35 vs.\ PubChem Scope)}
+On 2.47M 2048-bit Morgan~r2 (ECFP4) fingerprints from ChEMBL~35 ($633\,\text{MB}$ arena), popcount-binned BitBound already saturates 92--99\% of DRAM read bandwidth ($\sim 220\,\text{B}$/surviving row). Storing contiguous 16\,B (fold-128) and 64\,B (fold-512) XOR-fold planes ($+31.25\%$ RAM) with integer $D_{\max}$ bounds and 16-row SIMD kernels reduces effective memory traffic to $\sim 15\,\text{B}$/row ($S_{\max}^{\mathrm{BW}} \approx 14.7\times$), yielding internally independently reproduced (\texttt{V2}) exact speedups of \textbf{11.48$\times$} (4T) / \textbf{11.33$\times$} (1T) on ARM64 Cortex-X925 and \textbf{10.54$\times$} (1T) / \textbf{7.89$\times$} (4T) on x86 AVX2 Broadwell ($k{=}10$, 0 mismatches across $>268{,}000$ checked calls), directly validated against \texttt{chemfp 5.2}~\cite{dalke2019chemfp} on 50K rows (2.18--10.76$\times$, $0/450{,}000$ diffs). Separately---and strictly never conflated with the 11.48$\times$ ChEMBL figure---a separate AVX-512 (\texttt{VPOPCNTDQ}) implementation over all \textbf{114.56M unique PubChem 881-bit CACTVS fingerprints} ($16.95\,\text{GB}$) achieved \textbf{2.904$\times$} (1T, desk-reviewed from 128 archived raw trials without live re-execution vs.\ 97\%-roof BitBound, $0/256$ ordered diffs) and \textbf{3.264$\times$} (16T, peer-reported without local re-execution, with a lock-free monotonic top-10 leaderboard cutting median exact checks $7.49\times$); empty and densest $k{=}100$ queries remain slower than BitBound and require a fallback.
+
+\subsection{Large-Vocabulary LM Heads and Grammar-Constrained Decoding}
+\paragraph{Exact-Leader Thresholding ($238.7\times$ Count Collapse).}
+Figure~\ref{fig:geom}(a) isolates the impact of evaluating one exact row ($4\,\text{KiB}$) at the midpoint leader $j = \arg\max_i m_i$ on Qwen4 ($248{,}320 \times 2{,}048$) and Inkling-2-Mini ($200{,}058 \times 2{,}304$). Holding the group-32 INT4 proxy fixed across 128 captured Qwen4 states, raising $T_0 = \max_i L_i$ to $T = \max(T_0, s_j)$ collapses median survivors $238.7\times$ from $182{,}814.5$ ($73.6\%$, far above the $16{,}384$ cap) to $766.0$ ($0.31\%$), landing within $+0.626\%$ ($+7.98$ rows) of the fixed-bound offline oracle floor $\#\{i : U_i \ge s^\star\}$. In matched GB10 DP4A benchmarks ($M{=}K{=}1$, cap $16{,}384$), grouped INT4 with $T$ runs in $1.488\,\text{ms}$ vs.\ $2.229\,\text{ms}$ for our matched rowwise INT8 max-LB control and $4.350\,\text{ms}$ for dense BF16 ($2.92\times$ matched-ref; note NL6 below regarding the single untimed overflow at index~422; $1.456$ vs.\ $4.204\,\text{ms}$ = $2.89\times$ on the 128-state panel). We do \emph{not} claim a causal whole-model GPU speedup: archived Qwen4 eager times varied by prompt-index parity ($+10.62$ vs.\ $-4.32\,\text{ms/tok}$ on even vs.\ odd indices without logged execution order; \nolinkurl{qwen4_eager_parity_timing.log}).
+
+\paragraph{Bimodal Grammar-Constrained Decoding.}
+Real \texttt{llguidance 1.9.1}~\cite{llguidance2025} JSON-schema traces exhibit sharply bimodal allowed-set sizes $|A|$ across both evaluation suites: in the 6,193-step Qwen3 CPU corpus (\nolinkurl{cpu_6193_steps_summary.txt}), 20.9\% of steps are forced ($|A|{=}1$), 43.1\% tiny ($|A| \le 64$), and 35.1\% open ($|A| > V/2$), while in the 5,753-step RTX~3050 trace (\nolinkurl{partb_grammar_trace_summary.json}), 21.45\% are forced, 23.10\% tiny ($2\text{--}64$), 28.02\% medium ($65\text{--}12\text{K}$), and 27.43\% open ($>12\text{K}$). Defining \texttt{B2} as the strongest non-certified mask-skipping baseline (direct sparse gather on allowed rows without low-bit screening), skipping forced steps, using direct sparse gather below the launch crossover ($|A| \le 4.5\%\,V$), and invoking masked exact-leader screening on open steps achieves \textbf{2.80--3.15$\times$} (BF16) and \textbf{1.59--1.68$\times$} ($\text{Q8\_0}$) over \texttt{B2} on GB10 (\texttt{V2}, $0/896$ states; \nolinkurl{gb10_v2_results_abba.json}). In live multi-threaded RTX~3050 GPU replay (\texttt{V1}, \nolinkurl{partb_live_gpu_overlap.json}), head verification ran \textbf{3,316 live GPU steps} ($0$ bitmask/token/logit-bit diffs) for a \textbf{2.81$\times$} cold-L2 head speedup over \texttt{B2} ($1.439 \to 0.512\,\text{ms}$), while end-to-end overlap ran \textbf{1,182 steps} against an \emph{emulated} GPU Transformer body latency $t_{\mathrm{body}} \in \{0.0, 3.2, 4.7\}\,\text{ms}$ (not a live full-model forward pass): at $t_{\mathrm{body}} = 3.2\,\text{ms}$, CPU mask generation hides behind the body ($0.0\,\mu\text{s}$ p99 stall, $297.7\,\text{tok/s}$, $1.318\times$ BF16 vs.\ overlapped \texttt{B2}; $1.093\times$ for $\text{Q8\_0}$), dropping at $t_{\mathrm{body}} = 4.7\,\text{ms}$ to $1.228\times$ BF16 ($213.9\,\text{tok/s}$) and $1.069\times$ $\text{Q8\_0}$, whereas $t_{\mathrm{body}} = 0$ exposes $659.7\,\mu\text{s}$ p99 mask stall.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig2_exact_leader_and_geometry.pdf}
+  \caption{\textbf{Thresholding and Representation Geometry.} \emph{(a)} Controlled ablation ($K{=}1$) on Qwen4 and Inkling showing exact-leader seeding collapsing group-32 INT4 survivors $238.7\times$ cleanly below the 16,384 candidate cap. \emph{(b)} Real 1M MS MARCO retrieval under a 1\% ACL filter (4T Zen~3, $K{=}10$; note eligible subset $\approx 7.5\,\text{MiB}$ is L3-cache resident): post-filtered \texttt{FAISS HNSWSQ8} collapses to 36.7--68.2\% Recall@10, whereas Exact Centered $4{+}4$ hits 99.43\% Recall@10 in $0.433\,\text{ms}$.}
+  \label{fig:geom}
+\end{figure}
+
+\subsection{Real 1M-Passage Vector Search and Out-of-Sample 256K QSA Decode}
+\paragraph{1M Real MS MARCO Retrieval (Zero Synthetic Distractors).}
+On 1,000,000 real \texttt{embeddinggemma-2} 768-d passages ($732\,\text{MiB}$ INT8, 0 extra weight bytes), tuned RTX~3050 full-INT8 \texttt{\_\_dp4a} saturates $243.7\,\text{GB/s}$ ($108.8\%$ of nominal GDDR6 spec). Against this roof-calibrated baseline (\texttt{V1}, $0/100\text{M}$ GPU interval violations), exact centered $3{+}5$ hits \textbf{2.411$\times$} ($K{=}1$, $0.045\%$ surv.) and \textbf{2.014$\times$} ($K{=}10$, $0.307\%$ surv.), while $4{+}4$ hits \textbf{1.919$\times$} ($K{=}1$) and \textbf{1.709$\times$} ($K{=}10$). On a 4-thread Zen~3 CPU (\texttt{V2}) against a spill-fixed AVX2 baseline (\texttt{-ffp-contract=off}), centered $4{+}4$ hits \textbf{1.94$\times$} ($K{=}10$; $1.95\times$ at $K{=}1$) at 1M ($99.33\%$ R@10 vs.\ FP32). Figure~\ref{fig:geom}(b) illustrates Law~4 in action: on unfiltered static 1M CPU search, \texttt{FAISS HNSWSQ8}~\cite{douze2024faiss,malkov2020hnsw} ($0.633\,\text{ms}$, $97.56\%$ R@10) beats IVF+$4{+}4$ ($1.858\,\text{ms}$), confirming structural-graph dominance---yet under a \textbf{1\% ACL filter}, post-filtered \texttt{HNSWSQ8} collapses to $68.2\%$ R@10 ($0.619\,\text{ms}$) while flat exact centered $4{+}4$ achieves \textbf{99.43\% R@10 in $0.433\,\text{ms}$}, with $148\text{--}242\times$ faster real inserts ($0.75\,\text{ms}/1\text{K}$) and $0.29\,\text{ms}/1\text{K}$ exact deletes. Two explicit caveats apply to this 1\% ACL win: (1)~scanning $\sim 10{,}000$ eligible rows ($\approx 7.5\,\text{MiB}$) fits inside the Ryzen~5600X's $32\,\text{MiB}$ L3 cache rather than cold DRAM, and (2)~post-filtered \texttt{HNSWSQ8} is not a filter-aware graph index such as Filtered-DiskANN~\cite{gollapudi2023filtereddiskann} or ACORN~\cite{patel2024acorn}, which remain important future comparators. Inside fixed-\texttt{nprobe} \texttt{IVF-1024}, per-centroid centering cuts Stage-2 survivors \textbf{1.80--3.19$\times$} across $k \in \{10, 40\}$ ($1.94\text{--}3.19\times$ at $k{=}10$) and exhibits an empirical Stage-2 replay plateau ($29 \to 29$ at $K{=}1$, $130 \to 135$ at $K{=}10$ across $\text{nprobe}=16\dots 1024$---strictly \emph{not} $O(1)$ search because Stage~1 stays $O(\text{scanned})$).
+
+\paragraph{Out-of-Sample 256K QSA Decode Replay, Clean-Room Controls, and 40-Layer E2E NO-GO.}
+We define \texttt{J2p} as our frozen $132\,\text{B}$/key all-head INT8 proxy with a two-term query residual and exact $2^H$ support radius ($M{=}2048$ pilot, $f{=}14$, $\mathrm{CAP}{=}16{,}384$), and \texttt{b12x} as the native FlashInfer Blackwell sparse-attention selection kernel. On two unseen 256K Qwen4-35B-A3B-Heretic traces (real NumPy~1.26.4 source code and a constructed 8-language near-duplicate notebook; 10 QSA layers, 8 autoregressive $Q{=}1$ greedy steps with a controlled page move), \texttt{J2p} achieved \textbf{1.7515$\times$} / \textbf{1.7224$\times$} (code, rotating / 96\,MiB cache scrub) and \textbf{1.7161$\times$} / \textbf{1.7519$\times$} (multilingual) vs.\ exact BF16 \texttt{split1}, with $0/3{,}932{,}160$ \texttt{J2p} timed canonical ID diffs ($0/7{,}864{,}320$ across both \texttt{split1} and \texttt{J2p} arms) and $0/42{,}205{,}664$ bound violations ($41{,}943{,}520$ regular $+$ $262{,}144$ forced-recovery checks; raw production \texttt{b12x} order differed on 12 adjacent $\le 2$-ULP pairs, including 6 exact ties, 4 one-ULP, and 2 two-ULP gaps). Two byte roofs explain the measured ceiling cleanly: at the 2-corpus mean $1.90\%$ emit rate ($1.84\%$ code, $1.96\%$ multi), the \emph{screen-only} roof is $256 / (132 + 0.0190 \cdot 256) = 256 / 136.86 = \mathbf{1.871\times}$ (kernel at \textbf{92--94\%}); adding pilot and Stage-2 overhead ($+12.86\,\text{B/key}$ above $132\,\text{B}$) yields the \emph{end-to-end} roof $256 / 144.86 = \mathbf{1.767\times}$ (kernel at \textbf{98.9\%}). Against native $128\,\text{B}$ FP8 keys, a $132\,\text{B}$ screen is algebraically capped at $S_{\max}^{\mathrm{BW}} = \mathbf{0.970\times} < 1$.
+
+To address baseline rigor and end-to-end Amdahl dilution directly on GB10 (\nolinkurl{cleanroom_ablation_and_e2e_summary.json}; $0/21{,}626{,}880$ timed ID diffs, $0/188{,}745{,}840$ regular bound exposures), we evaluated matched \emph{clean-room} controls on identical all-head residual generators (explicitly \emph{not} the published external kernels): \texttt{J2p} beats a FlashTopK-style unpruned fused BF16 exact-only control by \textbf{1.271--1.366$\times$} (48/48 wins; dropping to $0.998\text{--}1.133\times$ if initial pack is charged every 8 steps) and beats a $132\,\text{B}$ scalar E4M3 two-term FP8 screen (not optimized tensor-core FP8) by \textbf{1.049--1.232$\times$}. At fixed $(g, M, f, \mathrm{CAP})$, DoSA-style Gram allowance vs.\ exact 16-subset \texttt{J2p} is a \textbf{latency tie} ($0.992\text{--}1.011\times$) despite $-5.65\% / -8.16\%$ GPU candidate bitset reductions ($68{,}437 / 110{,}057$ membership events removed, 0 added), confirming Law~1's prediction that small Stage-2 count savings cannot move runtime once Stage-1 bytes dominate. Finally, in a separate 40-layer BF16 eager decoder (not a production NVFP4/CUDA-graph serving engine), the $1.72\text{--}1.75\times$ indexer kernel delivered only \textbf{+5.72\%} end-to-end tok/s at 256K ($13.682 \to 14.471\,\text{tok/s}$, 8/8 wins; $+5.37\%$ charging $1.865\,\text{ms}$ initial pack; 64K bypass $+0.80\%$ noise; 512K halted during prefill on a host swap-guard stop with zero decode calls)---a textbook Law~2 Amdahl \textbf{NO-GO} against a $+10\text{--}15\%$ production bar.
+
+% ============================================================================
+\section{Verified Negative Laws and Methodological Traps}
+\label{sec:negatives}
+
+A predictive law is only credible if its failure predictions are tested as rigorously as its wins. Across our archive, six independently verified negative laws confirm Laws~1--5 quantitatively (Figures~\ref{fig:walls}--\ref{fig:tails}):
+
+\begin{negbox}{Summary of Six Verified Negative Laws (Boundary Conditions Where Screening Fails)}
+\footnotesize
+\begin{enumerate}[leftmargin=1.4em,itemsep=1.5pt,topsep=2pt]
+  \item \textbf{NL1 --- Exponential Softmax Mass Wall (Law~3):} On 10K--32K real KV caches (Qwen3/Qwen4), despite $0/208{,}896$ bound violations, bounding $\sum e^{s_i}$ via $e^{U_i}$ plus GQA head-union yields \textbf{0.0\% net $\text{q4\_0}$ KV skip} ($0.98\text{--}1.00\times$); even an impossible zero-cost oracle is modeled at $1.18\text{--}1.20\times$.
+  \item \textbf{NL2 --- Structural-Index Dominance (Law~4):} Flat 4-bit screening loses $4\times$ (\textbf{0.25$\times$}) to a 3-level AABB tree on 1M 27-d motion matching (and hits only $1.456\times < 1.5\times$ mounted on AABB boxes). On 95K MinHash genomes, 1-bit-plane cascades beat flat scans $4.28\times$ and beat approximate BinDash~2~\cite{zhao2019bindash} ($1.5\text{--}3\times$ faster), yet lose to an exact ScanCount inverted index~\cite{li2008scancount} on \textbf{57\% of queries} ($1.29\times$ median time; $0.78\times$ speed). In 768-d 1M MS MARCO, whole-cluster balls/hulls/4-shells skip only \textbf{0.00--0.01\%} of clusters.
+  \item \textbf{NL3 --- Compute-Bound Batch Crossover $B^\star$ (Law~2; Fig.~\ref{fig:walls}a):} On RTX~3050 1M RAG ($4{+}4$), exact speedup drops from $1.90\times$ ($B{=}1$) to $1.46\times$ ($B{=}4$), crosses below parity at $\mathbf{B^\star \approx 5\text{--}6}$, and falls to \textbf{0.81$\times$} at $B{=}8$ (cuBLAS FP16 TC wins for $B \ge 16$). On LM-head \texttt{Peel-64} vs.\ cuBLAS INT8 TC, RTX~5070~Ti (65K prefix) loses by \textbf{$M{=}8$} (\textbf{0.91$\times$}, $0.238$ vs.\ $0.215\,\text{ms}$) and GB10 full-$V$ loses at \textbf{$M{=}17$} (\textbf{0.64$\times$}, $4.398$ vs.\ $2.813\,\text{ms}$).
+  \item \textbf{NL4 --- Unpack-ALU Wall Refutes Byte-Only Models (Law~2/C5; Fig.~\ref{fig:walls}b):} On GB10 batched QSA ($B{=}448$), our 4+2-bit INT6 screen pruned 92.3--95.0\% of keys ($0/896$ diffs) for a \textbf{1.97--2.08$\times$ modeled BF16 byte cut}, yet measured \textbf{0.701$\times$} (256K; ratio of medians $0.697\times$) and \textbf{0.624$\times$} (512K; ratio of medians $0.623\times$) wall-clock (\texttt{KILL}) because bit-unpack ALU stalls cannot compete with BF16 tensor cores. Likewise, $3{+}5$ splits win $2.41\times$ on GPU yet lose ($0.82\text{--}1.19\times$) on AVX2 CPU due to unaligned bit unpacking.
+  \item \textbf{NL5 --- Index-Maintenance Amortization Failure (Law~1/C2; Fig.~\ref{fig:tails}b):} On 256K QSA, \texttt{J2p} passes $1.50\times$ \emph{only} with a persistent incremental side index ($1.72\text{--}1.75\times$). Full index rebuild on page relocation drops speedup to \textbf{1.366--1.461$\times$} (relocation step \textbf{0.62--0.77$\times$}, $0.623\times$ warm multi), and charging initial packing every 8 tokens (amortization sensitivity) drops to \textbf{1.345--1.433$\times$}.
+  \item \textbf{NL6 --- Bimodal Overflow Tails \& Amdahl Collapse (Fig.~\ref{fig:tails}a):} On Inkling $K{=}10$ DP4A, 14/24 paired trials win ($\le 1.97\,\text{ms}$) while 10/24 hit fallback latency ($\ge 8.12\,\text{ms}$ vs.\ $6.81\,\text{ms}$ dense): the \textbf{ratio of medians is 3.829$\times$}, whereas the true \textbf{summed total-time ratio is 1.564$\times$} ($164.1/104.9\,\text{ms}$; 63/128 untimed fallbacks unlinked per row). On Qwen4 3-way screening, 24 systematic timing pairs missed the $31{,}458$-survivor overflow at index 422 (sampled max 456). Finally, CPU $\text{Q8\_0}$ LM-head gains ($1.45\times$) dilute via Amdahl's law to $1.095\times$ E2E at 128 ctx and \textbf{1.00$\times$} at 2,048 ctx, echoing our $+5.72\%$ 40-layer QSA E2E NO-GO.
+\end{enumerate}
+\end{negbox}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig3_batch_crossover_and_alu_wall.pdf}
+  \caption{\textbf{Compute-Bound Batch Crossovers and the Unpack-ALU Wall.} \emph{(a)} Speedup vs.\ dense/cuBLAS collapses past $B^\star \approx 5\text{--}6$ on 1M RAG (RTX~3050), by $M{=}8$ ($0.91\times$) on 5070~Ti LM-head \texttt{Peel-64}, and at $M{=}17$ ($0.64\times$) on GB10 \texttt{Peel-64}. \emph{(b)} Modeled byte ceilings $S_{\max}^{\mathrm{BW}}$ vs.\ measured silicon wall-clock: batched INT6 QSA models $1.97\text{--}2.08\times$ fewer bytes yet measures $0.62\text{--}0.70\times$ (\texttt{KILL}), whereas byte-aligned $Q{=}1$ screens closely track their byte ceilings.}
+  \label{fig:walls}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig4_tails_and_methodology.pdf}
+  \caption{\textbf{Bimodal Overflow Tails and Index-Maintenance Amortization.} \emph{(a)} On Inkling $K{=}10$, median latency hides 10/24 fallback-regime trials, inflating speedup from the true summed-time ratio ($1.564\times$) to a misleading $3.829\times$. \emph{(b)} On unseen 256K QSA traces, persistent incremental repair achieves $1.72\text{--}1.75\times$ (92--94\% of the $1.871\times$ 132\,B screen roof), whereas full rebuild or 8-step pack-amortization sensitivity fails the $1.50\times$ gate.}
+  \label{fig:tails}
+\end{figure}
+
+% ============================================================================
+\section{Prospective Real-Trace Falsification on 256K Sparse Attention}
+\label{sec:prospective}
+
+A key critique of cross-domain laws is that retrospective fits can look convincing post hoc. To test our five-condition law \emph{prospectively} before writing new CUDA kernels, we formulated four falsifiable predictions for 256K $Q{=}1$ QSA decode on GB10 and executed sealed CPU exactness/traffic falsifiers across all 20 unseen real Qwen4 banks ($10{,}485{,}880$ exact $(q, k)$ bound audits, $0$ violations across all 11 tested bounds; CPU model matched GPU \texttt{J2p} emitted counts on $2{,}556/2{,}560$ calls, with 4 calls differing by $-1$ emitted key; Figure~\ref{fig:prospective}):
+
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{Deferred Query Precision ($4{+}4p$ Dots, 0 Extra Key Bytes) --- Prediction Confirmed (\texttt{KILL} on GPU):} Law~1 and Law~2 predicted that saving query compute at $Q{=}1$ on a kernel already sitting at 98.9\% of its $144.86\,\text{B/key}$ end-to-end byte roof ($136.86\,\text{B/key}$ screen-only roof + pilot/Stage-2 overhead) yields near-zero GPU speedup. On the 20 unseen banks, element survival was $p_{\mathrm{elem}} = 2.95\%$, yet 32-key warp survival reached $\mathbf{p_{\mathrm{warp32}} = 30.95\%}$ (vs.\ $60.52\%$ i.i.d.; peaking at $44.45\%$ bank mean and $69.92\%$ worst row), saving $0\,\text{B/key}$ while requiring $+32$ live key registers (forcing spills on a 56-register kernel) or a second key read. Deferred query refinement is strictly a compute-bound AVX-512 CPU optimization ($p_{\mathrm{tile16}} = 20.02\%$), not a cold-DRAM GPU win.
+  \item \textbf{Contiguous Bit-Plane Keys ($4{+}4$, $5{+}3$, $6{+}2$) \& 1/32 Pilot Predictive Validation --- Law~3 Kills $4{+}4$ Before Kernel Implementation:} Extrapolating from 1M RAG ($4{+}4$ survival $0.019\%$ at $K{=}10$, $K/N{=}0.001\%$; $0.070\%$ at $K{=}40$, $K/N{=}0.004\%$) suggested that 68\,B $4{+}4$ QSA planes could break the 132\,B wall if Stage-1 survival stayed $\le 6\%$. Prospective measurement refuted that premise cleanly: $4{+}4$ suffered $\mathbf{p_{s1} = 57.49\%}$ element survival ($98.25\%$ on multilingual L23) and $\mathbf{p_{\mathrm{warp32}} = 97.25\%}$ (\textbf{97.2\%} to 1 d.p.) warp survival, raising end-to-end traffic to $119.54\,\text{B/key}$ ($2.14\times$ BF16 / $1.07\times$ FP8; L23 $132.88\,\text{B/key}$, worse than \texttt{J2p}). Even $5{+}3$ ($p_{\mathrm{warp32}} = 76.56\%$) and $6{+}2$ ($46.01\%$), with or without orthogonal \texttt{FWHT-128} rotation ($66.24\%$ on $5{+}3$), passed the $<20\%$ warp-survival gate on \textbf{0/20 banks}. \textbf{Law~3 gives the exact geometric root cause:} in 256K 128-d QSA ($K/N = 512/65{,}536 = 0.78\%$), 4-bit truncation error ($r_4/\|k\| \approx 12\text{--}13\%$) creates joint-head Cauchy--Schwarz slack equal to \textbf{83.1\% (code) and 110.5\% (multilingual)} of the entire $F_{(512)} - \mathrm{median}(F)$ score gap. \emph{Held-out 1/32-pilot retrodiction (designed after the prospective $4{+}4$ kill above; count-only, oracle $K{=}512$):} on the 160 held-out 256K decode queries (\nolinkurl{tail_law_pilot_predictive_r1.json}), a \textbf{1/32 pilot alone} reproduces INT8 survivors ($703.6$, $\varepsilon/g = 0.057$) via Law~3's first-order form $K + N\tilde{f}(g)\varepsilon$ to \textbf{4.1\% median error} ($13.1\%$ p90, log-$r{=}0.706$); in the 4-bit collapse regime ($38{,}012$ survivors, $\varepsilon/g \approx 1.02$), linearization breaks down as expected ($88.0\%$ error), whereas the pilot's empirical integral recovers the collapse to \textbf{0.86\% median error} ($2.99\%$ p90), recovering the $4{+}4$ kill on \textbf{160/160 (100\%)} queries from pilot statistics alone. Replicating on a second independent Layer-3 capture across two context lengths (256K and 512K, $n{=}112$ queries, \nolinkurl{tail_law_pilot_predictive_r2.json}; simple per-key 4-bit proxy, distinct from the coupled 512K $4{+}4$ constructions below) confirms \textbf{3.6\%} pooled INT8 first-order error ($3.7\%$ at 256K, $3.3\%$ at 512K; p90 $9.7\%$), \textbf{1.3\%} pooled 4-bit integral error ($1.4\%$ / $1.2\%$; p90 $2.7\%$), and \textbf{112/112 (100\%)} gate agreement---catching the exact $1/56$ (256K) and $2/56$ (512K) passing queries from pilot statistics alone (totalling \textbf{272/272} across both captures).
+  \item \textbf{Selective Regional Recovery ($r_g{=}256$, Adds Zero Atomics) --- Measured GB10 Retry Mitigation (\texttt{GO}, Retry-Latency Only):} During Stage~1, recording one discarded-bound maximum $\mathrm{rem\_max}[r]$ per 256-key CTA adds zero cross-CTA atomics (1 non-atomic float store/CTA, $+0$ registers $56\to 56$, $+32\,\text{B}$ SMEM; existing compaction and quorum atomics remain), using a $1{,}028\,\text{B}$ ($0.016\,\text{B/key}$) summary table plus $+402{,}612\,\text{B/bank}$ prototype recovery scratch (merge buffer + bitmap). On under-quorum retries ($\tau = 512\text{th}$ exact score in deduplicated $\text{emitted} \cup \text{pilot}$), any CTA with $\mathrm{rem\_max}[r] < \tau$ holds zero top-512 keys. Live GB10 validation (\nolinkurl{regional_recovery_gb10_measured.json}; $0/36{,}272{,}128$ canonical ID diffs, $0/346{,}296{,}184$ bound exposures, $640/640$ forced underfills) reproduced all \textbf{4/4 natural region counts exactly} ($18.12\%$ mean CTAs, $10.12\%$ on multi L3, $68.75$ extra BF16 keys after INT8 re-screen vs.\ $11{,}536.5$ direct, $<1\,\mu\text{s}$ paired happy-path median delta). Across 30 matched repeats of the four natural retries ($120$ obs/mode), $f{=}14$ INT8 regional re-screening cut median retry latency by \textbf{71.1\%} no-scrub ($361.8 \to 106.1\,\mu\text{s}$) and \textbf{70.3\%} 96\,MiB scrub ($415.7 \to 126.0\,\mu\text{s}$), winning \textbf{240/240} paired, with p99 $175.6 / 210.2\,\mu\text{s}$ vs.\ $422.9 / 509.2\,\mu\text{s}$. The worst single cold retry ($439.65\,\mu\text{s}$) fell to $201.38\,\mu\text{s}$ (repeated cold median $127.6\,\mu\text{s}$)---so this is \emph{not} a hard $<200\,\mu\text{s}$ guarantee, carries no throughput claim (retries are $0.156\%$ of calls, E2E NO-GO unchanged), and rejects tighter $f{=}12$ ($12.5\times$ more retries, $-5.3\%$ total exact evals). Offline stress tests across \textbf{653/653 tighter-$f$ retries at $r_g{=}1024$} also held $100\%$ exactness ($36.4\%\text{--}54.2\%$ mean bad groups, max $100\%$, $55\text{--}526$ extra keys).
+  \item \textbf{Real-Trace Bound-Geometry Audit of Theorem~\ref{thm:affine-majorant} ($n{=}160$ Real $H{=}4$ Queries, Independently Replicated):} Auditing real unseen 256K QSA traces under the exact oracle $K{=}512$ cutoff ($0$ violations; \nolinkurl{real_trace_bounds_audit_r2.json}, independently replicated by a second implementation in \nolinkurl{affine_coupled_256k_summary.csv}) cleanly separates two distinct affine families:
+  \begin{itemize}[leftmargin=1.2em,itemsep=1pt,topsep=1pt]
+    \item \emph{Theorem~\ref{thm:affine-majorant} (Parameter-Free Gram Affine) on Real $H{=}4$:} Mean survivors obey the exact empirical hierarchy: \texttt{coupled} ($675.2$, $+4.03\%$ vs.\ \texttt{J2p}) $<$ LP / vector affine ($687.0\text{--}687.3$, $+2.5\%$) $\approx$ \textbf{Gram block-4} ($688.3$, $+2.18\%$, capturing $54\%$ of coupled gain at $O(H)$ per key) $<$ $\min(\texttt{J2p}, \text{Gram-1})$ ($697.2$, $+0.90\%$) $<$ \textbf{\texttt{J2p} exact-$A$} ($703.6$, $1.07\%$) $<$ \textbf{Gram singleton} ($727.9$, $-3.46\%$) $<$ \textbf{DoSA Eq.~7 separated} ($753.6$, $-7.11\%$) $<$ \textbf{positive-Gram $U_{\mathrm{pG}}$} ($764.0$, $-8.60\%$) $<$ \textbf{per-head} ($938.8$, $-33.4\%$). Thus on real $H{=}4$ traces, singleton $O(H^2 D)$ Gram tangent loses to $2^H$ exact-$A$ \texttt{J2p} (restricting its advantage to large $H \ge 16$ where $2^H$ is intractable), while block-4 improves on \texttt{J2p} by $2.2\%$; scalar-only affine fails ($\le 0.24\%$ gain) because anti-correlated heads violate the all-heads-active assumption on $76.2\%$ of 256K ($96.9\%$ of 512K L3) queries.
+    \item \emph{1-Parameter $t$-Grid Blend (\texttt{bounds\_audit\_r1}) \& 512K Layer-3 Scope:} Blending per-head ($t{=}0$, $938.8$) with exact-$A$ \texttt{J2p} ($t{=}1$, $703.6$) over $t \in \{0, 0.25, 0.5, 0.75, 1\}$ (still requiring $O(2^H)$ $A(q)$) recovers $19.3\%$ of the $4\%$ gap at oracle ($698.1$, a \textbf{0.016\%} Law~1 byte impact, $0.021\,\text{B/key}$) and $-0.33\%$ under a pilot rule ($705.9$). On 512K Layer-3 prefill traces (\nolinkurl{affine_coupled_512k_summary.csv}), dominance-preserving vector/LP affine bounds cut coupled slack by $68\text{--}82\%$ and model $2.80\text{--}3.09\times$ BF16 ($1.40\text{--}1.55\times$ FP8) byte ceilings under $4{+}4$---strictly scoped as \emph{modeled} Layer-3 sparse-head evidence ($1.78/4$ active heads), not a full-model 512K rescue, with $3{+}5$ still killed everywhere. Finally, $1.07\%$ per-key survival activates $\mathbf{13.2\%}$ of 32-key warps ($\mathbf{12\times}$ SIMT amplification; exact top-512 alone activates $9.8\%$), proving CTA-local ballot compaction is mandatory before Stage-2 refinement.
+  \end{itemize}
+\end{enumerate}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig6_qsa_prospective_falsification.pdf}
+  \caption{\textbf{Prospective Real-Trace Falsification on 20 Unseen 256K QSA Banks.} \emph{(a)} Element survival $p_{s1}$ vs.\ 32-key warp survival $p_{\mathrm{warp32}}$: 4-bit slack consumes 83--111\% of the $F_{(512)} - \mathrm{median}$ gap ($K/N{=}0.78\%$ vs.\ $0.001\%$ in 1M RAG), pushing $4{+}4$ to 97.2\% warp survival and killing all bit-plane splits on 20/20 banks before kernel implementation. \emph{(b)} Per-CTA discarded-bound tracking ($\mathrm{rem\_max}$, $r_g{=}256$, $1{,}028\,\text{B}$ summary table, adds zero atomics) restricts under-quorum recovery to 18.1\% mean CTAs (10.1\% on multi L3), cutting measured GB10 median retry latency by $70.3\%$ (scrub) / $71.1\%$ (no-scrub) across 240/240 paired retry repeats (retry-latency only).}
+  \label{fig:prospective}
+\end{figure}
+
+% ============================================================================
+\section{Limitations, Threats to Validity, and Practitioner Checklist}
+\label{sec:limits}
+
+We highlight six primary limitations and scope boundaries:
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{Hardware Confounding Across Domains:} Our records span \textbf{seven} microarchitectures (ARM64 Cortex-X925, x86 Broadwell/Sapphire Rapids/Zen~3, and NVIDIA RTX~3050/5070~Ti/GB10). Because domain geometry and silicon vary together---notably GB10's unified LPDDR5X ($\sim 243\,\text{GB/s}$) and full-rate BF16 tensor cores differ sharply from HBM datacenter GPUs (H100/B200)---a shared-hardware cross-domain matrix remains essential future work.
+  \item \textbf{Where the Simple Byte Ceiling Fails to Predict A Priori:} Single-tier $S_{\max}^{\mathrm{BW}}$ is exceeded when baselines under-utilize DRAM bandwidth (e.g., cuBLAS BF16 on GB10) or when working sets fit in cache (e.g., 1\% ACL CPU retrieval in 32\,MiB L3); conversely, $(P,E,s)$ alone cannot predict ISA-specific unpack throughput $F_s$ (CPU vs.\ GPU $3{+}5$) or non-i.i.d.\ temporal locality (256K QSA recovery rate was $\sim 70\times$ lower than an i.i.d.\ Poisson model, while single outlier tokens like Qwen4 index~422 violate smooth tail models).
+  \item \textbf{Isolated Kernels vs.\ Production Serving:} Nearly all verified speedups are isolated operator measurements; end-to-end tests show severe Amdahl dilution (CPU $\text{Q8\_0}$ $1.095\times \to 1.00\times$; QSA 40-layer BF16 eager $+5.72\%$ NO-GO; RTX~3050 live grammar uses emulated $t_{\mathrm{body}}$). The original Dec-13 LM-head state array was not retained; \texttt{v1.0.1} closes the optional signed-scale tie defect and independently re-measures both encoders on an archived fresh 128-state Qwen4 BF16 capture ($2.83\times$/$2.81\times$ summed at $M{=}K{=}1$, $1.96\times$/$3.23\times$ summed at $K{=}10$, $0/254.3\text{M}$ bound violations), while the default encoder used for the historical $2.89\text{--}2.92\times$ timings is byte-identical; tensor-core native FP8 QSA screens, published FlashTopK/DoSA kernel comparisons, and filter-aware ANN (Filtered-DiskANN/ACORN) comparisons likewise remain open.
+  \item \textbf{Verification-Tier Asymmetry and Simulation Boundaries:} Several entries in Table~\ref{tab:atlas} are \texttt{V1} (single-harness, desk-reviewed raw-log audit, or peer-reported without local re-execution) rather than \texttt{V2} (internal clean-room/second-host reproduction within the same research group---none of the entries represent external third-party laboratory replication), and Law~5's MXFP4 tables are CPU binary32 simulations, not Blackwell tensor-core silicon measurements.
+  \item \textbf{Empirical Parity $\neq$ Certification:} Heuristic low-bit approximations (for example, integer-fused approximate inference paths that achieve empirical greedy token parity on tested prompts without a pointwise $U_i \ge s_i$ enclosure) are intentionally excluded from our certified-wins atlas: empirical parity on a sample cannot substitute for an input-universal exactness certificate.
+  \item \textbf{Unverified Prospective Extrapolations:} Our framework predicts sharp regime flips for native tensor-core FP8 QSA screens ($0.970\times$ kill for 132\,B INT8) and multi-vector late interaction (ColBERT MaxSim winning at short $L_q{=}1\text{--}4$ yet losing at $L_q{=}32$ via effective batch $B_{\mathrm{eff}} = L_q$); both remain untested predictions.
+\end{enumerate}
+
+\begin{contractbox}{Five-Question Practitioner Gate (Run Before Writing Any SIMD/CUDA Screening Kernel)}
+\small
+\textbf{Q1 (Byte Ceiling):} Compute $S_{\max}^{\mathrm{BW}} = E / (P + s E_g + (m/N)E + \rho E)$ against the \emph{cheapest exact representation} (e.g., native FP8, not BF16). If $S_{\max}^{\mathrm{BW}} < 1.5\times$ or $E \le P$, \textbf{stop}.\\
+\textbf{Q2 (1/32 Pilot Tail \& Warp Gate):} On 20+ held-out real queries, run a $1/32$ pilot to estimate $\varepsilon / \text{gap}$, survivor count (first-order if $\varepsilon \ll \text{gap}$, empirical integral otherwise), and $p_{\mathrm{warp}32}$. If survivors fail the gate or $p_{\mathrm{warp}32}$ stays high without CTA compaction, \textbf{stop} (Law~3 / Prospective).\\
+\textbf{Q3 (Batch \& Index Dominance):} Check operating batch $B$ against $B^\star$ and test whether an AABB, inverted index, or filter-aware graph index already touches $\phi_I E_I/E < P/E + s$ under your actual filter selectivity (NL2/NL3).\\
+\textbf{Q4 (Amdahl \& Maintenance):} Measure operator wall-time share $w$ and table mutation/repack rate $Q_{\mathrm{reuse}}$; verify $((1-w) + w/S_{\max})^{-1}$ justifies engineering cost and that incremental repair beats rebuild (NL5/NL6).\\
+\textbf{Q5 (Pinned Arithmetic Contract \& Accumulation Budget):} Pin reduction order, tie rule, compiler flags (\texttt{-ffp-contract=off}, non-FTZ), signed-tie edge tests, and---for block-scaled FP4 accumulation---verify Law~5's exponent-span and $e_{\min}$ range certificate; report summed total-time ratios alongside medians (Table~\ref{tab:contracts}).
+\end{contractbox}
+
+% ============================================================================
+\section{Conclusion and Reproducibility}
+\label{sec:conclusion}
+
+Certified low-bit screening is neither a universal accelerator nor an ad hoc collection of domain tricks. Across molecular fingerprints, million-scale vector search, large-vocabulary and grammar-constrained LM decoding, and long-context sparse attention, four hardware/geometry operating conditions predict when reading a cheaper representation makes exact selection faster---and when it fails---while a fifth condition on pinned arithmetic contracts (extending naturally to order-invariant MXFP4 accumulation) prevents subtle numerical and compiler bugs from invalidating exactness. Making negative laws, formal proof boundaries, prospective pre-kernel falsifications, and held-out 1/32-pilot checks first-class deliverables turns brittle kernel folklore into an actionable engineering science.
+
+\paragraph{Reproducibility Archive.}
+The companion package (\texttt{repro/}) bundles all \textbf{five} sanitized pure-core Lean~4 modules (\texttt{CertifyOrRefine.lean}, \texttt{ExactLeader.lean}, \texttt{GramAffine.lean}, \texttt{PilotQuorum.lean}, \texttt{E2M1Dequant.lean}) with complete compiler and \texttt{\#print axioms} verification logs, sanitized primary JSON/CSV/TSV receipts covering every Table~\ref{tab:atlas} regime, a self-contained vector figure generator (\nolinkurl{repro/scripts/generate_figures.py}), a standard-library Python~3 verification suite (\texttt{python3 repro/verify\_all.py}), and a verified \texttt{repro/SHA256SUMS} manifest.
+
+{\small
+\bibliographystyle{plain}
+\bibliography{references}
+}
+
+\end{document}

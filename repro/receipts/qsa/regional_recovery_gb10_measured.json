@@ -1,0 +1,108 @@
+{
+  "certificate_cost": {
+    "added_atomics": 0,
+    "added_registers": 0,
+    "added_smem_bytes": 32,
+    "existing_compaction_and_quorum_atomics_remain": true,
+    "happy_path_paired_median_delta_us": {
+      "int8_noscrub": 0.033,
+      "int8_scrub": 0.672,
+      "rem_only_noscrub": 0.048,
+      "rem_only_scrub": 0.176
+    },
+    "prototype_total_recovery_scratch_bytes_per_bank": 402612,
+    "registers_before_after": [
+      56,
+      56
+    ],
+    "summary_table_bytes": 1028,
+    "summary_table_bytes_per_key": 0.015686
+  },
+  "conditional_30_repeats_x4_cases_120_obs_per_mode": {
+    "no_scrub": {
+      "direct_median_us": 128.849,
+      "direct_p99_us": 217.218,
+      "full_max_us": 436.068,
+      "full_median_us": 361.771,
+      "full_p99_us": 422.931,
+      "int8_below_200us": "120/120",
+      "int8_max_us": 177.121,
+      "int8_median_us": 106.097,
+      "int8_p99_us": 175.585,
+      "int8_paired_median_reduction_pct": 71.14
+    },
+    "paired_wins_vs_full": "240/240",
+    "scrub_96MiB": {
+      "direct_median_us": 148.65,
+      "direct_p99_us": 231.842,
+      "full_max_us": 578.325,
+      "full_median_us": 415.667,
+      "full_p99_us": 509.236,
+      "int8_below_200us": "118/120",
+      "int8_max_us": 279.346,
+      "int8_median_us": 126.049,
+      "int8_p99_us": 210.242,
+      "int8_paired_median_reduction_pct": 70.28
+    }
+  },
+  "exactness_audit": {
+    "bound_exposures": 346296184,
+    "bound_violations": 0,
+    "canonical_id_diffs": 0,
+    "canonical_ids_checked": 36272128,
+    "forced_underfills_passed": "640/640"
+  },
+  "hardware": "NVIDIA GB10 (sm_121), archived 256K 10-bank decode traces",
+  "natural_retries_4_of_4_exact_match": {
+    "cases": [
+      {
+        "bad_ctas": "47/257",
+        "case": "code_L15_s4_r10",
+        "extra_int8": 79,
+        "scrub_raw_full_us": 428.836,
+        "scrub_raw_int8_us": 123.6,
+        "scrub_rep_int8_med_us": 123.217
+      },
+      {
+        "bad_ctas": "45/257",
+        "case": "code_L23_s4_r10",
+        "extra_int8": 57,
+        "scrub_raw_full_us": 398.612,
+        "scrub_raw_int8_us": 126.081,
+        "scrub_rep_int8_med_us": 126.633
+      },
+      {
+        "bad_ctas": "68/256",
+        "case": "code_L27_s2_r6",
+        "extra_int8": 112,
+        "scrub_raw_full_us": 401.075,
+        "scrub_raw_int8_us": 117.44,
+        "scrub_rep_int8_med_us": 117.553
+      },
+      {
+        "bad_ctas": "26/257",
+        "case": "multi_L3_s4_r7",
+        "extra_int8": 27,
+        "scrub_raw_full_us": 439.651,
+        "scrub_raw_int8_us": 201.378,
+        "scrub_rep_int8_med_us": 127.617
+      }
+    ],
+    "mean_bad_cta_pct": 18.11922,
+    "mean_extra_exact_keys_direct": 11536.5,
+    "mean_extra_exact_keys_int8": 68.75,
+    "natural_rate_per_mode": "4/2560 (0.15625%)",
+    "worst_bad_cta_pct": 10.11673
+  },
+  "tighter_pilot_f12_rejected": {
+    "f12_admission_delta_pct": -14.28,
+    "f12_total_exact_eval_delta_pct": -5.32,
+    "f14_f12_f11_retries_per_2560": [
+      4,
+      50,
+      147
+    ],
+    "note": "No consistent throughput benefit; 12.5x more retries; thin emission (<512) loosens tau."
+  },
+  "verdict": "KEEP f14 INT8 regional rescreen for retry latency; NO-GO hard <200 us guarantee; no throughput claim; reject f12/f11 substitution"
+}

@@ -1,0 +1,32 @@
+{
+  "hardware": "NVIDIA GB10 (sm_121), CUDA 13.0.88",
+  "scope": "Synthetic and constructed regression fixtures only; not real-weight prevalence or performance.",
+  "v1_0_0_original_bug_repro": {
+    "v2_d32_witness_both_modes": {
+      "expected_id": 0,
+      "expected_score": 1.0,
+      "fallback_triggered": false,
+      "returned_id": 1,
+      "returned_score": 0.5,
+      "upper_bound_violations": 1
+    },
+    "v992_ordered_pair_matrix_x32_queries": {
+      "comparisons_per_mode": 31744,
+      "lower_bound_violations": 496,
+      "scales_disagreeing_with_first_index_policy": 416,
+      "total_rows": 992,
+      "upper_bound_violations": 496
+    }
+  },
+  "v1_0_1_candidate_regression": {
+    "live_bounds_audit_violations": 0,
+    "lower_bound_violations": 0,
+    "scale_errors": 0,
+    "signed_tie_checks_passed": 8,
+    "signed_tie_matrix_comparisons_per_config": 31744,
+    "total_failures": 0,
+    "total_pass_markers": 78,
+    "upper_bound_violations": 0,
+    "wall_seconds": 0.683471
+  }
+}

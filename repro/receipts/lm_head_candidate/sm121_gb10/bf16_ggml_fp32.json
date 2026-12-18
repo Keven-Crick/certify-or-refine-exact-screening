@@ -1,0 +1,16 @@
+{
+  "gpu": "NVIDIA GB10", "sm": "sm_121",
+  "build_flags": "-O3 -std=c++17 -arch=sm_121 -ftz=false --fmad=true -Xcompiler -fPIC -lineinfo", "nvcc_version": 13000,
+  "model": "Fixture", "mode": "bf16_ggml_fp32",
+  "V": 4096, "D": 256, "N_queries": 32,
+  "total_rows_checked": 131072,
+  "violations_lower": 0,
+  "violations_upper": 0,
+  "fallback_queries": 0,
+  "min_lower_slack": 0.896409839,
+  "min_upper_slack": 0.926462293,
+  "min_rel_lower_slack": 0.367762065,
+  "min_rel_upper_slack": 0.363125718,
+  "min_lower_query_id": 30, "min_lower_row_id": 3642,
+  "min_upper_query_id": 18, "min_upper_row_id": 2650
+}

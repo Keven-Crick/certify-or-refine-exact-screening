@@ -1,0 +1,86 @@
+{
+  "ablation_256k_ratio_comparator_over_j2p": {
+    "exact_only_flashtopk_style_bf16": {
+      "charging_initial_pack_every_8_steps": {
+        "code_noscrub": 0.998,
+        "code_scrub": 1.133,
+        "multi_noscrub": 1.002,
+        "multi_scrub": 1.12
+      },
+      "code_noscrub": 1.271,
+      "code_scrub": 1.366,
+      "multi_noscrub": 1.275,
+      "multi_scrub": 1.366,
+      "paired_wins": "48/48"
+    },
+    "gram2_dosa_eq7_style": {
+      "code_noscrub": 1.009,
+      "code_scrub": 0.992,
+      "multi_noscrub": 1.006,
+      "multi_scrub": 1.011,
+      "note": "Latency tie at fixed (g, M, f, CAP) despite -5.65% / -8.16% candidate bitset reductions (68,437 / 110,057 membership events removed, 0 added)."
+    },
+    "j_1byte_q_vs_j2p_2byte_q": {
+      "admission_reduction_pct": {
+        "code": -30.98,
+        "multi": -39.45
+      },
+      "code_noscrub": 1.04,
+      "code_scrub": 1.025,
+      "multi_noscrub": 1.042,
+      "multi_scrub": 1.039
+    },
+    "safe_gram_two_pass": {
+      "code_noscrub": 1.903,
+      "code_scrub": 1.703,
+      "multi_noscrub": 1.848,
+      "multi_scrub": 1.683
+    },
+    "scalar_e4m3_132B_two_term": {
+      "code_noscrub": 1.15,
+      "code_scrub": 1.049,
+      "multi_noscrub": 1.232,
+      "multi_scrub": 1.074,
+      "note": "Scalar CUDA E4M3 control at equal 132 B/key payload; not optimized tensor-core FP8."
+    },
+    "split1_bf16": {
+      "code_noscrub": 1.749,
+      "code_scrub": 1.723,
+      "multi_noscrub": 1.823,
+      "multi_scrub": 1.727
+    }
+  },
+  "audit_totals": {
+    "regular_bound_exposures": 188745840,
+    "regular_bound_violations": 0,
+    "timed_canonical_id_diffs": 0,
+    "timed_canonical_ids_checked": 21626880
+  },
+  "e2e_40layer_bf16_eager_decoder_nogo": {
+    "ctx_256k_code": {
+      "adaptive_tok_s": 14.471,
+      "greedy_parity": "identical 9/9 predictions across all 8 repeats",
+      "initial_pack_ms_warm": 1.865,
+      "native_tok_s": 13.682,
+      "overflows": 0,
+      "paired_gain_charging_initial_pack_pct": 5.37,
+      "paired_gain_pct": 5.72,
+      "recoveries": "1/640 (0.15625%)",
+      "token_waves_with_recovery": "1/64 (1.5625%)",
+      "wins": "8/8"
+    },
+    "ctx_512k_code": {
+      "reason": "host prefill swap guard hard stop (+3 pages pswpout after 27 layers); zero decode calls; no extrapolation",
+      "status": "not_measured"
+    },
+    "ctx_64k_bypass": {
+      "adaptive_tok_s": 14.278,
+      "native_tok_s": 14.175,
+      "paired_gain_pct": 0.8,
+      "wins": "6/8"
+    },
+    "verdict": "NO-GO (below +10-15% production bar)"
+  },
+  "hardware": "NVIDIA GB10 (sm_121), archived 256K 10-bank decode traces",
+  "scope": "Clean-room controls on identical all-head residual generators (not published external kernels). Private 40-layer BF16 eager decoder (not deployed NVFP4/CUDA-graph engine)."
+}

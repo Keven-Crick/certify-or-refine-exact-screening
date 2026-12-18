@@ -1,0 +1,74 @@
+=== Lean Toolchain ===
+Lean (version 4.36.0-rc2, x86_64-unknown-linux-gnu, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Release)
+
+=== CertifyOrRefine.lean (sha256=4a1ac1c300b72031..., exit=0, 0.41s) ===
+'CertifyOrRefine.fl_exact' depends on axioms: [propext]
+'CertifyOrRefine.binary32_order_independent' depends on axioms: [propext]
+'CertifyOrRefine.e2m1_prod_bound' does not depend on any axioms
+'CertifyOrRefine.budget_K1024' does not depend on any axioms
+'CertifyOrRefine.budget_K128' does not depend on any axioms
+
+=== ExactLeader.lean (sha256=c20eefca32a23a20..., exit=0, 2.227s) ===
+'ExactLeader.theorem1_threshold_safe' depends on axioms: [propext, Quot.sound]
+'ExactLeader.theorem1_global_maximizer_survives' depends on axioms: [propext, Quot.sound]
+'ExactLeader.theorem1_lowest_tie_winner_survives' depends on axioms: [propext, Quot.sound]
+'ExactLeader.theorem1_lowest_tie_winner_preserved' depends on axioms: [propext, Quot.sound]
+'ExactLeader.theorem1_threshold_ge_T0' depends on axioms: [propext]
+'ExactLeader.theorem1_survivor_subset_T0' depends on axioms: [propext]
+'ExactLeader.theorem1_survivor_count_le_T0' depends on axioms: [propext, Quot.sound]
+'ExactLeader.theorem1_certifiedArgmax_exact' depends on axioms: [propext, Quot.sound]
+'ExactLeader.theorem2_signed_error_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactLeader.theorem2_T0_eq_leader_lb' depends on axioms: [propext, Quot.sound]
+'ExactLeader.theorem2_threshold_eq_leader_score' depends on axioms: [propext, Quot.sound]
+'ExactLeader.theorem2_discard_iff_exact_leader' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactLeader.theorem2_discard_iff_maxL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactLeader.theorem2_margin_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactLeader.theorem2_margin_range_tight' depends on axioms: [propext, Quot.sound]
+'ExactLeader.theorem2_exact_leader_dominates_maxL' depends on axioms: [propext, Quot.sound]
+'ExactLeader.theorem3a_bitplane_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactLeader.theorem3a_bitplane_lossless' depends on axioms: [propext, Quot.sound]
+'ExactLeader.theorem3a_bitplane_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactLeader.theorem3a_centered_reconstruction' depends on axioms: [propext, Quot.sound]
+'ExactLeader.theorem3a_centered_residual_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactLeader.theorem3a_bitplane_dot_l1_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactLeader.theorem3a_bitplane_dot_cs_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactLeader.theorem3b_peel_exact_decomposition' depends on axioms: [propext, Quot.sound]
+'ExactLeader.theorem3b_peel_residual_exact' depends on axioms: [propext, Quot.sound]
+'ExactLeader.theorem3b_peel_l1_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactLeader.theorem3b_peel_cs_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactLeader.theorem3b_peel_strict_tightening' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactLeader.theorem3b_peel_bitplane_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactLeader.theorem3c_dp4a_exact_identity' depends on axioms: [propext, Quot.sound]
+'ExactLeader.theorem3c_dp4a_triangle_enclosure' depends on axioms: [propext, Quot.sound]
+'ExactLeader.theorem3c_dp4a_l1_enclosure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactLeader.theorem3c_dp4a_l1_cs_enclosure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactLeader.theorem3c_dp4a_peel_enclosure' depends on axioms: [propext, Quot.sound]
+'ExactLeader.theorem4_masked_threshold_safe' depends on axioms: [propext, Quot.sound]
+'ExactLeader.theorem4_masked_survivor_count_le_T0' depends on axioms: [propext, Quot.sound]
+'ExactLeader.theorem4_masked_maximizer_survives' depends on axioms: [propext, Quot.sound]
+'ExactLeader.theorem4_masked_lowest_tie_winner_preserved' depends on axioms: [propext, Quot.sound]
+'ExactLeader.theorem4_certifiedMaskedArgmax_exact' depends on axioms: [propext, Quot.sound]
+'ExactLeader.end_to_end_4bit_peel_masked_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactLeader.end_to_end_dp4a_masked_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== GramAffine.lean (sha256=2b4291502371ecdb..., exit=0, 0.321s) ===
+'GramAffine.quad_le_modular' depends on axioms: [propext, Quot.sound]
+'GramAffine.coupled_le_affine' depends on axioms: [propext, Quot.sound]
+'GramAffine.sumFin_add' depends on axioms: [propext, Quot.sound]
+
+=== PilotQuorum.lean (sha256=b30aac5f47d432da..., exit=0, 0.896s) ===
+'PilotQuorum.omitted_strictly_dominated' depends on axioms: [propext, Quot.sound]
+'PilotQuorum.topK_survivor_eq_topK_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PilotQuorum.pilotQuorum_end_to_end_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PilotQuorum.ballot8_warp_compaction_injective' depends on axioms: [propext, Quot.sound]
+'PilotQuorum.ballot8_warp_compaction_in_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PilotQuorum.radix_key_strictly_monotone' depends on axioms: [propext, Quot.sound]
+
+=== E2M1Dequant.lean (sha256=3a46667c0a7c6da7..., exit=0, 2.048s) ===
+'E2M1Dequant.e2m1RefFP16_val_ok' depends on axioms: [propext, Quot.sound]
+'E2M1Dequant.e2m1_5op_exact_all_16' depends on axioms: [propext, Quot.sound]
+'E2M1Dequant.decode_e2m1_byte_h2_exact_all_256' depends on axioms: [propext, Quot.sound]
+'E2M1Dequant.decode_2bytes_contig_h2_exact_all_65536' depends on axioms: [propext, Quot.sound]
+'E2M1Dequant.ftz_corrupts_e2m1_subnormals' depends on axioms: [propext, Quot.sound]
+'E2M1Dequant.ue4m3_lut_exact_all_128' depends on axioms: [propext, Quot.sound]
+
