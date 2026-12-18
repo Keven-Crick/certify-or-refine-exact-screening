@@ -1,5 +1,7 @@
 # Certify or Refine: A Predictive Law for When Cheap Representations Make Exact Computation Faster
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25370386.svg)](https://doi.org/10.5281/zenodo.25370386) · **Zenodo (PDF + archive):** [10.5281/zenodo.25370386](https://zenodo.org/records/25370386) (Concept DOI: [10.5281/zenodo.25369714](https://doi.org/10.5281/zenodo.25369714)) · **Writeup:** [kevencrick.com/p/certify-or-refine-exact-screening/](https://kevencrick.com/p/certify-or-refine-exact-screening/)
+
 **Author:** Keven Crick  
 **Status:** Preprint --- December 2026  
 **Verification Tiers:** `V2` denotes independent internal clean-room rebuild, second-host, or separate-harness verification within the same independent research group (not external third-party laboratory replication); `V1` denotes single-harness records, desk-reviewed audits of archived raw logs without live re-execution, or peer-reported internal runs without local re-execution; `U1` denotes pre-registered negative laws; `Sim` denotes CPU binary32 simulation only. Note: the original Dec-13 LM-head state array was not retained; results were independently re-measured on a fresh, archived 128-state real Qwen4 BF16 capture under [`Keven-Crick/exact-4bit-lm-head` `v1.0.1`](https://github.com/Keven-Crick/exact-4bit-lm-head/releases/tag/v1.0.1) (`repro/capture_fixture/`) (2.83x default / 2.81x fixed signed summed at M=K=1, 1.96x / 3.23x summed at K=10, 0/17,424 mismatches, 0/254,279,680 bound violations; default encoder byte-identical to v1.0.0).

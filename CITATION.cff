@@ -4,6 +4,7 @@ type: article
 title: "Certify or Refine: A Predictive Law for When Cheap Representations Make Exact Computation Faster"
 version: "2.4.0"
 date-released: "2026-12-18"
+doi: "10.5281/zenodo.25370386"
 license: CC-BY-4.0
 repository-code: "https://github.com/Keven-Crick/certify-or-refine-exact-screening"
 authors:
