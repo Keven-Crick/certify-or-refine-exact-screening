@@ -9,7 +9,7 @@
 ## Package Structure
 
 - `latex/main.pdf` — Publication-ready 20-page manuscript PDF (zero Type-3 bitmap fonts, zero LaTeX warnings or overfull boxes, embedded PDF metadata, visually inspected page-by-page).
-- `latex/main.tex`, `latex/references.bib`, `latex/main.bbl`, `latex/figures/*.pdf` — Complete LaTeX source, 43 live primary-source-verified bibliography entries, and 6 vector PDF figures.
+- `latex/main.tex`, `latex/references.bib`, `latex/main.bbl`, `latex/figures/*.pdf` — Complete LaTeX source, 45 live primary-source-verified bibliography entries, and 6 vector PDF figures.
 - `repro/` — Self-contained reproduction and formal-verification archive:
   - `repro/lean/` — Five pure-core Lean 4 modules (`CertifyOrRefine.lean`, `ExactLeader.lean`, `GramAffine.lean`, `PilotQuorum.lean`, `E2M1Dequant.lean`; zero Mathlib, zero `sorry`, zero `native_decide`, standard kernel axioms only) plus complete compiler and `#print axioms` logs (`lean_verify_all.log`, `lean_verify_all.json`, `exact_leader_verify.log`).
   - `repro/receipts/` — Sanitized primary JSON, CSV, TSV, and log receipts covering every regime in Table 4, plus prospective 256K/512K QSA falsifications, held-out 1/32 pilot tail-law validation, clean-room ablations, and MXFP4 binary32 simulations (`K=128, 896, 1024`).
