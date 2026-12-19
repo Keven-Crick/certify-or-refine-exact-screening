@@ -8,7 +8,7 @@
 
 ## Package Structure
 
-- `latex/main.pdf` — Publication-ready 19-page manuscript PDF (zero Type-3 bitmap fonts, zero LaTeX warnings or overfull boxes, embedded PDF metadata, visually inspected page-by-page).
+- `latex/main.pdf` — Publication-ready 20-page manuscript PDF (zero Type-3 bitmap fonts, zero LaTeX warnings or overfull boxes, embedded PDF metadata, visually inspected page-by-page).
 - `latex/main.tex`, `latex/references.bib`, `latex/main.bbl`, `latex/figures/*.pdf` — Complete LaTeX source, 43 live primary-source-verified bibliography entries, and 6 vector PDF figures.
 - `repro/` — Self-contained reproduction and formal-verification archive:
   - `repro/lean/` — Five pure-core Lean 4 modules (`CertifyOrRefine.lean`, `ExactLeader.lean`, `GramAffine.lean`, `PilotQuorum.lean`, `E2M1Dequant.lean`; zero Mathlib, zero `sorry`, zero `native_decide`, standard kernel axioms only) plus complete compiler and `#print axioms` logs (`lean_verify_all.log`, `lean_verify_all.json`, `exact_leader_verify.log`).
@@ -17,6 +17,13 @@
   - `repro/verify_all.py` — Standard-library Python 3 verification suite checking every receipt, analytical theorem/counterexample, Lean 4 module, and `repro/SHA256SUMS`.
   - `repro/SHA256SUMS` — Cryptographic SHA-256 manifest of all files inside `repro/`.
 - `SHA256SUMS` — Full-package SHA-256 manifest covering every file in the release directory.
+
+## Additional Related Work
+
+- **D. P. Le** ([`doi:10.5281/zenodo.24912384`](https://doi.org/10.5281/zenodo.24912384), latest [`24912385`](https://doi.org/10.5281/zenodo.24912385), Dec 2026) is the closest prior treatment of deterministic low-bit exact screening of LM output heads: under a single exactness contract it reports int8 (per-row) and int4 (group-64) deterministic baselines that read `0.27–0.51` of the scan, compared against a noisy analog pre-filter.
+- **X. Cao & W. Xiao** ([`doi:10.5281/zenodo.24198965`](https://doi.org/10.5281/zenodo.24198965), latest [`24263064`](https://doi.org/10.5281/zenodo.24263064), Nov 2026) price ordered versus unordered top-`k` certification on SSD (`+27.46%` modeled physical I/O tax); adjacent certification-I/O context for the refine step.
+
+Priority is unassessed.
 
 ## Quick Verification
 

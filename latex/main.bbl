@@ -16,6 +16,13 @@ Brett Bonner.
   December 2026.
 \newblock Commit \texttt{d1a805ab}.
 
+\bibitem{cao2026certifyranking}
+Xu~Cao and Wenxuan Xiao.
+\newblock Certify the ranking, share the read: Output contracts, ownership
+  boundaries, and shared-read {I/O} for exact top-$k$ retrieval.
+\newblock Zenodo, \url{https://doi.org/10.5281/zenodo.24198965} (latest version
+  \url{https://doi.org/10.5281/zenodo.24263064}), November 2026.
+
 \bibitem{cheng2026gvr}
 Long Cheng, Ritchie Zhao, Timmy Liu, Mindy Li, Xianjie Qiao, Kefeng Duan,
   Yu-Jung Chen, Xiaoming Chen, Bita Darvish~Rouhani, and June Yang.
@@ -149,6 +156,13 @@ Herv{\'e} J{\'e}gou, Matthijs Douze, and Cordelia Schmid.
 Ulrich~W. Kulisch and Willard~L. Miranker.
 \newblock The arithmetic of the digital computer: A new approach.
 \newblock {\em SIAM Review}, 28(1):1--40, 1986.
+
+\bibitem{le2026analog}
+Duy~Phuc Le.
+\newblock Certified analog screening: Exact language-model decoding and exact
+  vector retrieval with a noisy in-memory pre-filter.
+\newblock Zenodo, \url{https://doi.org/10.5281/zenodo.24912384} (latest version
+  \url{https://doi.org/10.5281/zenodo.24912385}), December 2026.
 
 \bibitem{leviathan2023speculative}
 Yaniv Leviathan, Matan Kalman, and Yossi Matias.
